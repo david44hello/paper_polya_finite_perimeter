@@ -1,0 +1,2464 @@
+
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Finite Perimeter Suffices for P\'olya's (1954) Drum Conjecture at High Enough Frequencies, and Stacks of Convex Slices Need Not Even That},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\title[P\'olya's conjecture at high frequencies on rough sets]{Finite Perimeter Suffices for P\'olya's (1954) Drum Conjecture at High Enough Frequencies, and Stacks of Convex Slices Need Not Even That}
+\author{Dave Goel}
+\subjclass[2020]{Primary 35P15; Secondary 35P20, 35J05, 49Q15}
+\keywords{P\'olya's conjecture, Dirichlet eigenvalues, Weyl law, sets of finite perimeter, convex sections, eigenvalue counting function, fractal boundary}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25661215}{December 26, 2026, 16:20 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/GDTXG.FQQJN}{mathpreprints.org/GDTXG.FQQJN}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+P\'olya conjectured in 1954 that the number of Dirichlet eigenvalues of a domain up to any energy is at most the leading term of Weyl's law.
+In every dimension $d\ge2$, for every open set of finite positive
+volume and finite distributional perimeter, we prove this with strict inequality
+at all frequencies above a threshold that depends on the set.
+Above it the deficit below the Weyl volume term at frequency $k$ is at least
+a dimensional constant times perimeter times $k^{d-1}$. The set
+may be unbounded and the topological boundary may have positive
+volume. We also prove the strict inequality at high frequencies on
+every bounded nonempty open set whose parallel hyperplane
+sections are almost all convex or empty, which we call a stack. The sections may move arbitrarily.
+In this class a common bounding box and a positive volume lower
+bound give a uniform frequency threshold. In dimension three
+every such fixed stack satisfies the strict inequality at every
+positive frequency after sufficient stretching perpendicular to
+the sections, even when the total variation of the sections along the axis is infinite. In the plane
+our earlier work already gives this at all frequencies without stretching.
+For stacks formed at every intermediate height by the interiors
+of compact convex bodies with nonempty interiors, varying on a closed interval with H\"older exponent
+$\alpha\in(0,1)$ in Hausdorff distance, positive lower Minkowski content of the boundary
+in dimension $d-\alpha$ gives positive lower and upper bounds of the same
+order $k^{d-\alpha}$ for the deficit at all sufficiently high frequencies.
+In the proof we use part of the longitudinal kinetic energy to control a
+singularity at the transverse frequency sphere. This permits
+phase comparisons on sections with arbitrarily small pieces.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/GDTXG.FQQJN}{mathpreprints.org/GDTXG.FQQJN} and \href{https://github.com/david44hello/paper_polya_finite_perimeter/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-26, 16:20 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25661215}{doi:10.5281/zenodo.25661215} (latest \href{https://doi.org/10.5281/zenodo.25661214}{25661214}) \textperiodcentered{} \href{https://github.com/david44hello/paper_polya_finite_perimeter/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\setcounter{footnote}{2}
+
+\section{Introduction and results}
+
+In 1954 P\'olya \cite{Polya} conjectured that the number of Dirichlet eigenvalues of a bounded open set
+up to any energy is at most the leading term of Weyl's law. This is known for domains that
+tile space and for balls in every dimension (see \cite{FLPS}), for all bounded simply
+connected planar domains \cite{TW}, and, by our earlier paper \cite{BS}, for bounded open sets whose parallel sections are
+balls. For general convex bodies in three dimensions it is open. At all sufficiently
+high frequencies we proved it in \cite[Theorem~10.1]{Phase} on every bounded nonempty open set with locally one-sided Lipschitz
+boundary. Theorem~\ref{bv:main} below contains that result, since such a set has finite perimeter,
+equal to the surface area of its boundary. The threshold on frequency times inradius for convex bodies and the common
+eigenvalue index for all convex bodies in three dimensions, both in \cite{Phase}, are separate results. Here we prove it at all sufficiently high frequencies on
+every open set of finite positive volume and finite perimeter, and on every bounded nonempty
+open set whose parallel sections are almost all convex or empty.
+
+For an open $U\subset\mathbb R^d$, $0<|U|<\infty$, $d=m+1\ge2$,
+let $\lambda_j(U)$ be the eigenvalues of the Dirichlet Laplacian
+with form domain $H^1_0(U)$, listed with multiplicity. The spectrum is discrete also for
+unbounded $U$, as recalled in Section~\ref{bv:section}. Write
+\[
+ N_U(E)=\#\{j:\lambda_j(U)\le E\},\qquad
+ L_{\gamma,d}=\frac{\Gamma(1+\gamma)}
+ {(4\pi)^{d/2}\Gamma(1+\gamma+d/2)}\quad(\gamma\ge0).
+\]
+P\'olya's conjecture asks whether the deficit
+\[
+                 \mathcal D_U(k)=L_{0,d}|U|k^d-N_U(k^2)
+\]
+is nonnegative for every $k>0$. We seek lower bounds with a
+strictly positive coefficient, valid for every sufficiently large
+$k$ on a given set. We say that strict Dirichlet P\'olya holds on $U$ at the
+frequency $k$ when $\mathcal D_U(k)>0$. Write $\omega_q$ for the unit ball volume in dimension $q$, and $B_R^q$ for the open
+ball of radius $R$ about the origin in $\mathbb R^q$.
+
+\begin{itemize}
+\item For finite distributional perimeter
+$\Sigma=|D\mathbf1_U|(\mathbb R^d)$, we have
+$\mathcal D_U(k)\ge c_d\Sigma k^{d-1}$ above a threshold
+depending on $U$, with a dimensional $c_d>0$
+(Theorem~\ref{bv:main}). There is no boundedness or boundary
+regularity assumption. Guo, Miao, Wang and Zhan
+\cite[Question~1.5]{GMWZ} ask for such an improvement of boundary order above a positive frequency.
+\item Suppose $U$ is bounded and almost every section by parallel
+hyperplanes in a fixed direction is convex or empty. We call $U$ a stack, and the
+direction perpendicular to the hyperplanes its axis. Then
+$\mathcal D_U(k)\ge c k^{d-1}$ at all sufficiently high frequencies.
+The coefficient and threshold can be chosen uniformly for sets
+in a common box with volume bounded below by a positive constant
+(Theorems~\ref{rs:main} and \ref{st:main}). The bound includes an
+additional term measuring the volume of symmetric differences
+with small axial translates. No finite variation is assumed.
+\item For such stacks we prove a limit formula for the count
+under stretching normal to the planes, at each fixed frequency
+(Proposition~\ref{fr:limit}). In dimension three we obtain strict
+P\'olya at every positive frequency after sufficient stretching.
+The required stretch may depend on $U$. In dimension two the
+sections are intervals or empty almost everywhere, so strict
+P\'olya at all frequencies already holds without stretching by
+\cite[Theorem~1.1]{BS}. For convex planar domains Liu
+\cite[Theorem~1.1]{Liu} has a lower bound for the deficit of order $k$ times the diameter.
+The planar estimates here quantify the deficit for stacks. We leave
+open the conjecture at all frequencies for general convex bodies in
+dimensions three and higher.
+\item Let $U=\{(x,y):0<x<1,\ y\in\operatorname{int}K_x\}$.
+Suppose the compact convex bodies $K_x$ have nonempty interiors, are defined for all
+$x\in[0,1]$ and vary with H\"older exponent $\alpha\in(0,1)$
+in Hausdorff distance. Then the volume of the
+$r$-neighborhood of the boundary is $O(r^\alpha)$. When there
+is a matching lower bound we prove
+$c k^{d-\alpha}\le\mathcal D_U(k)\le C k^{d-\alpha}$
+with $c>0$ for all large $k$ (Theorem~\ref{fr:main}).
+For arbitrary nonempty bounded open sets, Theorem~\ref{fr:twoshift}
+bounds the deficit from below using the volume missed by two
+opposite translations and a cost for transverse boundary layers.
+\end{itemize}
+
+In Theorem~\ref{bv:main} the topological boundary can have positive
+volume. As in \cite[Example~3.1]{Caniato}, inside a box take a dense union of open balls
+with closures in the box and sufficiently small sum of volumes
+and finite sum of surface areas. Lower semicontinuity applied
+to finite unions gives finite perimeter, and the complement
+inside the box has positive measure and belongs to the boundary.
+Even the volume of a very thin outer layer then fails to tend to
+zero. We instead smooth the indicator at a fraction of a wavelength,
+using the half-space tangent in measure to show that the volume
+missed by a suitable superlevel set is negligible on the scale of
+the perimeter term.
+
+The phase comparison of \cite{Phase} gives a high-frequency estimate
+on bounded open sets with locally one-sided Lipschitz boundary and uniform estimates on convex bodies.
+For three-dimensional stacks with almost all sections convex
+or empty, \cite[Theorem~7.2]{Phase} already gives an all-frequency
+result after stretching, uniform under fixed bounds on enclosure
+and axial variation and a positive volume floor. Here we remove
+the variation bound for each individual stack.
+On irregular sections the singularity of a reciprocal weight at the transverse
+frequency sphere is an obstacle. We reserve
+a small part of the longitudinal kinetic energy outside that sphere.
+The extra frequency variable makes the reciprocal weight locally
+integrable. For stacks in $d\ge3$ this permits two changes of
+slicing direction to reduce the main term to a first-order Riesz
+mean. In the plane one change leads to a half-order mean on a line. This argument handles rapid motion of the sections, even where
+that motion is monotone. Short excursions are treated in the original
+direction using compact tests. At small displacement we obtain
+uniformity by including arbitrarily thin strips among the local
+models of convex sections.
+
+In the fractional case the upper tube estimate gives the classical
+bound on the absolute remainder by Lapidus
+\cite[Theorems~2.1 and 2.3]{Lapidus}. See also his Example~$5.1^{\prime}$
+for earlier examples of sharp order.
+We include the elementary interior cube estimate for the upper
+bound on the deficit. The main issue is its positive lower bound
+at the same power for every sufficiently large frequency. We
+assert no asymptotic coefficient. Even for Jordan domains a
+universal formula in terms of Minkowski content fails, as shown
+by Endo \cite[Theorem~1.1]{Endo}.
+
+\section{Transverse comparisons}\label{se:ingredients}
+
+We recall the phase estimate from \cite{Phase}, which develops the
+method of Blanchi \cite{Blanchi}. All estimates in this section are
+at spectral cutoff one. We use coordinates $(x,y)\in\mathbb R\times
+\mathbb R^m$, $m=d-1\ge1$. The notation $V_x$ denotes the transverse
+section of $V$ at height $x$. For a bounded open section $S$ write $J$ for
+restriction from $\mathbb R^m$ and $J^*$ for extension by zero.
+Set $D=-i\nabla$, $f(r)=(1-r)_+^{1/2}$,
+\[
+ T=T_S=Jf(|D|^2)J^*,\qquad
+ \operatorname{Tr}T=b_m|S|,\qquad b_m=L_{1/2,m}=\pi L_{0,d}.
+\]
+We call $f(|D|^2)$ the hemisphere multiplier, because over the unit ball the graph of its symbol
+$(1-|\xi|^2)_+^{1/2}$ is a hemisphere.
+The trace follows from the plane-wave representation. For a real
+nonnegative self-adjoint trace class operator $B$ on $L^2(S)$ use
+\begin{equation}\label{ph:speed}
+ d_B(s)=n_+(1+\Delta_S^D-B^2-sB),\qquad
+ a(B)=\operatorname{Tr}B+\int_0^\infty d_B(s)\,ds .
+\end{equation}
+Here $n_+$ is the supremum of the dimensions of real subspaces of
+$H^1_0(S)$ on which the form is positive on every nonzero vector. We call $a(B)$ the speed of $B$ and the
+integral in it the speed integral. The speed may be infinite. For a bounded operator on a Hilbert space the
+same index uses the full space. Empty
+sections have zero space and zero speed.
+
+\paragraph{Change of comparison.}
+Take a finite-dimensional space of smooth real trials with common
+compact support in the open set $V$, strictly negative for
+$\int (|\nabla u|^2-|u|^2)$ on every nonzero vector. Divide a bounded
+axial interval containing this support in its interior into finitely
+many intervals $I$. On each choose $S_I$ containing the transverse
+projection of the trial supports over $\overline I$ with a positive
+margin. At a cut, the common trace space is the span of the trial
+values there, embedded by zero extension on each side. By
+\cite[Proposition~2.3 and Remark~2.2]{Phase},
+\begin{equation}\label{ph:count}
+  \pi\dim(\text{trial space})\le\sum_I |I|\,a(B_I)
+                                    +\sum_{\text{cuts}}\text{cost}.
+\end{equation}
+On compressing to the trace space and adding the same $\lambda I$,
+$\lambda>0$, denote the two positive definite matrices by $X,Y$.
+A valid cost is any uniform bound for
+$\frac12\sum_j|\log\lambda_j(X^{-1/2}YX^{-1/2})|$, including
+multiplicity. One may sum costs along a finite chain. In particular
+equal compressions cost zero. The result there is stated for
+bounded sets. This is no restriction, since the trials lie in a bounded open
+subset of $V$. Bounds uniform in the trials pass by form density
+to $N_V^{<}(1)$, counting eigenvalues strictly below one.
+
+To use actual sections, subdivide into intervals shorter than half
+the distance from the trial supports to $V^c$. Then any section at
+a representative height contains the projected supports with a
+positive margin. When a measurable integrable upper bound is used
+for speed we can select a representative where the bound is at most
+its average and all required almost-everywhere hypotheses hold.
+This needs measurability only of the bound.
+
+\paragraph{Exterior estimate.}
+Let $Z(S)$ be the open unit neighborhood of $\partial S$. If
+$\partial S$ has zero volume, the exterior part of
+\cite[Lemma~5.1 and (10.1)]{Phase} gives
+\begin{equation}\label{ph:leak}
+ d_T(s)\le C_m|Z(S)|(1+\log(1/s))^{m+3}\qquad(0<s\le1/2).
+\end{equation}
+In fact the unit layer controls the volume of the layer of width
+$h\ge1$ by $C_m h^m|Z(S)|$, using disjoint balls of radius $1/2$ about
+a maximal one-separated subset of $\partial S$. This is the only
+geometric input to the approximation on the exterior, which uses
+whole-space resolvents and the free Fourier multiplier. This
+exterior estimate uses no interior resolvent bound.
+
+\paragraph{Localization.}
+Write $r=|\xi|^2$, $W(r)=f(r)+(r-1)_+$ and
+$g=W(|D|^2)^{1/2}J^*u$ for $u\in H^1_0(S)$. With
+$\alpha=f^{1/2}$ and $\Pi=\mathbf1_{\{r>1\}}$ in frequency space,
+Plancherel gives
+\begin{equation}\label{ph:form}
+ \langle u,(1+\Delta_S^D-T^2)u\rangle
+ =\|\mathbf1_{S^c}\alpha(D)g\|^2-\|\Pi(D)g\|^2 .
+\end{equation}
+Here and below $\alpha(D)$ uses the symbol $\alpha(|\xi|^2)$.
+Fix a real smooth radial nonzero $\psi$ supported in $|\xi|<1/2$
+with $|\psi|\le1$. The following local version of
+\cite[Lemmas~9.3--9.4 and Section~10]{Phase} will be useful.
+For $w,\theta>0$ and every sufficiently small fixed $c>0$, there
+are $H>10+w$, $0<\rho<1$ and $C<\infty$ with the following property.
+Use a measurable exceptional region $Y$ of finite volume. For every
+point within $H$ of $\partial S$ outside $Y$, suppose that on the
+ball of radius $2H$ about it some signed distance $s$ to a plane
+satisfies locally
+\begin{equation}\label{ph:local}
+    \{s>\rho/2\}\subset S,\qquad
+    \{s<-\rho/2\}\subset\mathbb R^m\setminus\overline S .
+\end{equation}
+Then after at most $C|Y|$ linear conditions on $u$,
+\begin{equation}\label{ph:gain}
+ \langle u,(1+\Delta_S^D-T^2)u\rangle+
+   c\|\mathbf1_{\{\operatorname{dist}(\cdot,\partial S)<w\}}\psi(D)g\|^2
+ \le \theta c\|g\|^2 .
+\end{equation}
+
+Indeed use the cutoff partition of \cite[Lemma~9.4]{Phase}, first
+fixing the finite penalties and then the grid size. Take $H$ large
+enough that every near-boundary cutoff lies in the stated tube
+and that its support and the $(w+3)$-neighborhood fit in the
+indicated ball about any point of the support. A single point outside
+$Y$ gives the plane needed for that cutoff. The distribution
+$(1+\Delta)J^*u$ is supported in $\overline S$. Thus after commuting
+the cutoffs the smoothed penalties at distance $s<-2/j$ vanish:
+their kernels have radius $1/j$ with $1/j>\rho$.
+The remaining near-boundary supports are contained in $Y$, and
+the squared Hilbert--Schmidt norms of $\mathbf1_Y\alpha(D)$ and
+$\mathbf1_Y\psi(D)$ are bounded by $C_m|Y|$. Their singular vectors
+above fixed small thresholds give the stated conditions. This proves
+\eqref{ph:gain} using \eqref{ph:form}. Dimension one uses the
+half-line argument with no tangential variables, as in
+\cite[Section~10]{Phase}.
+
+\paragraph{Boundary packets.}
+Choose a real smooth radial unit $L^2$ function $\chi$ supported in
+the unit ball. Write
+\[
+ \phi=\alpha(D)\psi(D)\chi,\qquad
+ p_*=\int_{B_1}|\phi|^2>0 .
+\]
+The strict inequality follows by analyticity of the Fourier transform
+of $\chi$ and of the bandlimited output. For a finite list of $M$
+centers separated by at least three write $\phi_i,\chi_i$ for
+the translates, call the $\phi_i$ packets, and set
+\[
+    F_S=\sum_i |J\phi_i\rangle\langle J\phi_i|,\qquad
+    B=T-\epsilon F_S,\qquad 0<\epsilon<1/2.
+\]
+Orthogonality of the $\chi_i$ gives $0\le F_S\le T\le I$ even for
+centers outside $S$. The compressions at a cut are identical for
+unchanged lists. Inserting or removing a single center changes
+the compression by rank at most one, and both regularized metrics
+lie between the regularized hemisphere compression and $1-\epsilon$
+times that compression. Hence the cost per change is at most
+$\frac12\log(1/(1-\epsilon))\le\epsilon$.
+
+If each center is within $w-1$ of the boundary, Bessel's inequality
+gives $\|F_Su\|^2\le\langle u,F_Su\rangle\le
+\|\mathbf1_{\{\operatorname{dist}(\cdot,\partial S)<w\}}\psi(D)g\|^2$.
+If in addition all unit balls are inside $S$, the trace decreases
+by at least $\epsilon p_* M$. For fixed $\tau>0$, take
+$\theta=\tau^2/4$ in \eqref{ph:gain} and $\epsilon=c\tau/2$
+with $c$ sufficiently small. When all centers satisfy the preceding
+collar condition, \eqref{ph:gain} gives the first bound below.
+The other two hold for arbitrary such separated lists and $s>0$.
+As in \cite[Lemma~9.5]{Phase},
+\begin{equation}\label{ph:index}
+   d_B(4\tau\epsilon)\le C|Y|,\qquad
+   d_B(s)\le d_T(s)+3M,\qquad d_B(s)=0\quad(s\ge2).
+\end{equation}
+Indeed $\|Tu\|\le\|g\|$. The cross term costs at most
+$c\|F_Su\|^2+(\epsilon^2/c)\|g\|^2$, leaving
+$\tau\epsilon\|g\|^2$ as an upper bound on the corrected form.
+On any positive direction of $1+\Delta_S^D-B^2-sB$ with $s>0$,
+$\|g\|^2\le2\langle u,Tu\rangle\le4\langle u,Bu\rangle$.
+This follows from $1-r\le f(r)$ below one and $B\ge T/2$,
+which also give the last assertion of \eqref{ph:index}. The middle
+bound follows by rank. For an empty list one can independently
+bound $d_T(s_0)$ for any fixed $s_0>0$ by applying
+\eqref{ph:gain} with $\theta_0=1$ and a separate $c_0<s_0/2$.
+
+\section{Reserving part of the longitudinal energy}\label{kr:section}
+
+We will use comparison sections consisting of a core and a
+remainder of small volume. The remainder may be connected to
+the core and may have a large boundary layer. In the weighted
+variables of \eqref{ph:form}, restricting a function to this
+remainder presents a problem just above the unit sphere. The
+reciprocal of $W$ is not locally integrable there. Including
+the longitudinal frequency makes the reciprocal integrable.
+We use only the longitudinal energy of modes above the sphere,
+so the resulting increase in the trace can be bounded in terms
+of the boundary of the core and the volume of the remainder.
+
+Use the intervals and sections of \eqref{ph:count} in transverse
+dimension $m\ge1$. Write $t$ for the longitudinal coordinate and
+$y$ for the transverse variable. On each interval suppress the
+interval index, writing $S$ for its bounded open section. Let
+$K\subset S$ be open, $Z=S\setminus K$ and $v=|Z|$. When needed
+take $p$ such that
+\begin{equation}\label{kr:core}
+        |\{y:\operatorname{dist}(y,\partial K)<1\}|\le p,
+        \qquad P(K)\le p,\qquad v\le p ,
+\end{equation}
+where $P(K)$ is distributional perimeter. An empty core is
+permitted, with both core quantities zero. Empty sections
+use zero operators and zero costs.
+
+\subsection{A restriction estimate on the full trials}
+
+At cutoff one let $F=f(|D|^2)$, $T=JFJ^*$ and $L_S=1+\Delta_S^D$.
+Write $M,H_+$ for the transverse Fourier multipliers with symbols
+$\mathbf1_{\{1<r<2\}}$ and $(r-1)\mathbf1_{\{1<r<2\}}$ respectively,
+$r=|\xi|^2$. Fix $0<\gamma<1/4$, common to all intervals. Use
+\begin{equation}\label{kr:forms}
+   A=I-\gamma JMJ^*,\qquad
+   L'=L_S+\gamma JH_+J^*-\gamma JM\mathbf1_Z M J^* .
+\end{equation}
+
+\begin{lemma}\label{kr:transfer}
+For $\mathcal Z=\bigcup_I I\times Z_I$, after at most
+$C_m|\mathcal Z|$ linear conditions on the full trials we have
+\begin{equation}\label{kr:joint}
+       \|\mathbf1_{\mathcal Z}Mu\|^2
+          \le\|M\partial_t u\|^2+
+                       \langle u,H_+u\rangle_{L^2(\mathbb R^{m+1})}.
+\end{equation}
+For this restricted space \eqref{ph:count} holds with the same
+costs at the cuts and with speed
+\begin{equation}\label{kr:speed}
+ \begin{split}
+      a'(B)&=\operatorname{Tr}B+2\gamma\operatorname{Tr}(JMJ^*B)
+                          +\int_0^\infty d'_B(s)\,ds,\\
+      d'_B(s)&=n_+(L'-B^2-sB)
+ \end{split}
+\end{equation}
+on each interval. Thus for the original trial dimension it
+suffices to add $C_m\sum_I |I|v_I$ to the right side of the
+resulting bound, adjusting the dimensional constant.
+\end{lemma}
+
+\begin{proof}
+Use unitary Fourier normalization with longitudinal frequency
+$\omega$. From the input
+\[
+       \mathbf1_{\{1<r<2\}}(\omega^2+r-1)^{1/2}\widehat u(\omega,\xi)
+\]
+to the output $\mathbf1_{\mathcal Z}Mu$ the map has squared
+Hilbert--Schmidt norm
+\[
+ \frac{|\mathcal Z|}{(2\pi)^{m+1}}
+       \int_{1<|\xi|^2<2}\int_{\mathbb R}
+          \frac{d\omega\,d\xi}{\omega^2+|\xi|^2-1}
+                   =C_m|\mathcal Z|<\infty .
+\]
+Indeed the inner integral is $\pi/\sqrt{r-1}$. Impose
+orthogonality of the input to the right singular vectors above
+one, taking real and imaginary parts of conditions if necessary.
+This gives \eqref{kr:joint}. All transforms here use the original
+zero extensions over the whole longitudinal interval and beyond.
+
+By \eqref{kr:joint} the sum over intervals of the integrals of
+$A[\partial_tu]-L'[u]$ is no larger than the original form on
+the retained trials. In particular it remains strictly negative
+on nonzero vectors. Interpolate a basis as in
+\cite[Proposition~2.3]{Phase} only after this step. The strict
+margin for the modified form persists under fine interpolation,
+since the additional operators are bounded. The endpoint traces
+at the original cuts are unchanged.
+
+Take the finite enlargements $X$ of that proof with compressions
+$A_X,B_X,L'_X$ and common regularization $D_X=B_X+\lambda I$,
+so $D_X^2\ge (B^2)_X$ and $\lambda\dim X\to0$. In fact, besides
+the interpolating slices one includes $H^1_0(S)$ approximants
+in $L^2$ to the first $q$ positive eigenvectors of $B$, or to
+all if fewer. For the projection $Q_X$ onto $X$ the error
+$\|(I-Q_X)B\|$ is then at most the first omitted eigenvalue
+plus $q^{-2}$ with sufficiently accurate approximants. Take
+$\lambda$ to be the largest such bound on the finite family.
+The discarded term in the square has norm at most $\lambda^2$
+and $q\lambda\to0$ by summability.
+
+Change finite positions by $A_X^{1/2}$, giving Euclidean kinetic
+energy and conjugating the metric and potential by $A_X^{-1/2}$
+on both sides. By congruence the index in the finite speed
+estimate uses
+\[
+ L'_X-D_X A_X^{-1} D_X-sD_X\le (L'-B^2-sB)_X .
+\]
+The trace of the new metric is bounded by
+\[
+ \operatorname{Tr}B+2\gamma\operatorname{Tr}((JMJ^*)_X B_X)
+                              +O(\lambda\dim X)
+\]
+since $A_X^{-1}\le I+2\gamma(JMJ^*)_X$. The middle trace tends
+to the one in \eqref{kr:speed}. Indeed $Q_X BQ_X\to B$ in
+trace norm by approximation on each finite list of eigenvectors
+and summability of the tail.
+
+Finally, for the inclusion $i$ of the trial trace space into
+$X$, the pullback of the endpoint metric by $A_X^{1/2}i$ is
+$i^*D_X i$. The stationary endpoint form is pulled back by
+the same map. The phase uses generalized eigenvalues, invariant
+under this simultaneous congruence. Thus at each cut the two
+metrics to compare are the original compressions with the same
+addition $\lambda I$, even if the kinetic matrices differ.
+The iteration of \cite[Section~2]{Phase} and passage to the
+limit give \eqref{kr:speed}.
+\end{proof}
+
+\subsection{Trace and small thresholds}
+
+\begin{lemma}\label{kr:trace}
+We have $\operatorname{Tr}(JMJ^* T)\le C_m(P(K)+v)$.
+\end{lemma}
+\begin{proof}
+The trace is $\|M\mathbf1_S F^{1/2}\|_{\rm HS}^2$.
+The squared norm with $Z$ in place of $S$ is at most $C_m v$
+by Plancherel. For $K$ use $MF^{1/2}=0$ and the commutator
+of $\mathbf1_K$ with $F^{1/2}$. Its squared Hilbert--Schmidt
+norm is
+\[
+       \int |a(z)|^2 |K\triangle(K+z)|\,dz
+                      \le P(K)\int |z|\,|a(z)|^2\,dz ,
+\]
+where $a$ is the convolution kernel of $F^{1/2}$. The translation
+estimate follows by mollification. For finiteness of the last
+integral, the symbol $(1-|\xi|^2)_+^{1/4}$ has squared $L^2$
+translation difference $O_m(|h|^{3/2})$ for $|h|<1/10$.
+Within $2|h|$ of the sphere use the $1/4$-H\"older bound and
+the layer volume. Deeper inside integrate
+$C|h|^2\operatorname{dist}(\xi,\mathbb S^{m-1})^{-3/2}$.
+Integrate the squared translation difference against
+$|h|^{-m-1}dh$ over all $h$. The result is finite, and by
+Plancherel it is a positive constant times the desired moment,
+by rotation and scaling in the integral of $|e^{ih\cdot z}-1|^2$.
+\end{proof}
+
+\begin{lemma}\label{kr:small}
+Use $g$ and $W$ from \eqref{ph:form}, and put
+\begin{equation}\label{kr:norm}
+            \mathcal G^2=\|g\|^2+\gamma\|\mathbf1_Z M J^*u\|^2 .
+\end{equation}
+For $0<s\le1/2$ and $u\in H^1_0(S)$ we have
+\begin{equation}\label{kr:form}
+          (L'-T^2-sT)[u]\le
+              \|\mathbf1_{S^c} F J^*u\|^2-s\mathcal G^2 .
+\end{equation}
+After at most $C_m v$ linear conditions on the transverse input,
+\begin{equation}\label{kr:mass}
+                      \|\mathbf1_Zu\|\le C_m\gamma^{-1/2}\mathcal G .
+\end{equation}
+Under \eqref{kr:core}, with $\ell(s)=1+\log(1/s)$,
+\begin{equation}\label{kr:tail}
+       \int_0^\alpha d'_T(s)\,ds
+         \le C_m p\alpha\ell(\alpha\gamma)^{m+3}+C_m v/\gamma
+                                  \qquad(0<\alpha\le1/2).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Equation \eqref{ph:form} and $1-\gamma\ge s$ give
+\eqref{kr:form}. For \eqref{kr:mass} split $J^*u$ in frequency.
+The part $r\ge2$ costs at most $\|g\|$ in norm and the part
+$1<r<2$ on $Z$ is controlled by \eqref{kr:norm}. For $r<1$
+the operator from input $f^{1/2}\widehat{J^*u}$ to the
+restriction of this part to $Z$ has squared Hilbert--Schmidt norm
+\[
+            (2\pi)^{-m}v\int_{|\xi|<1} f(|\xi|^2)^{-1}\,d\xi
+                        \le C_m v .
+\]
+Remove the right singular vectors above one.
+
+With $w=\min(1,W)$, the norm of $\mathbf1_K J^*u$ with Fourier
+weight $w$ is now at most $C_m\gamma^{-1/2}\mathcal G$, by
+subtracting $\mathbf1_Z J^*u$. The exterior approximation in
+\cite[Lemma~5.1]{Phase} at parameter $c_m s\gamma$ approximates
+$F\mathbf1_K J^*u$ on $S^c$ to error $\sqrt{s}\mathcal G/3$ at
+rank $C_m p\ell(s\gamma)^{m+3}$. We give details of the scope
+of this estimate. The unit tube bound in \eqref{kr:core}
+gives volume at most $C_m p h^m$ at widths $h\ge1$, by disjoint
+balls of radius $1/2$ and covering. This suffices in the heat and transition
+layer bounds. The scalar error in \cite[(5.2)]{Phase} at parameter
+$\tau=c_m s\gamma$ is $O(\tau^8)$ before division by the weight
+for $r\ge2$, and the multipliers $(1-r)/(r-z_\nu)$ are bounded
+there by a fixed power of $1/\tau$. Elsewhere the weights agree.
+Only square integrability and support on $\overline K$ are needed
+since the exterior resolvent equation is distributional and the
+cutoff transition misses $\overline K$. The free heat estimate in
+the layer covers also the boundary itself. These arguments
+include dimension one as in \cite[Section~10]{Phase}.
+
+For the other contribution impose orthogonality of $\mathbf1_Z J^*u$
+to the right singular vectors of $F\mathbf1_Z$ above
+$c_m\sqrt{s\gamma}$. By \eqref{kr:mass} the norm of this output
+is at most $\sqrt{s}\mathcal G/3$ for sufficiently small $c_m$.
+Thus \eqref{kr:form} on the kernel of the first approximation gives
+\[
+             d'_T(s)\le C_m p\ell(s\gamma)^{m+3}
+                          +n_{\rm sing}(F\mathbf1_Z;c_m\sqrt{s\gamma}),
+\]
+where $n_{\rm sing}$ counts singular values above the indicated
+threshold. The $C_m v$ conditions for \eqref{kr:mass} are included in the first
+term, since $v\le p$ and $\ell\ge1$. Integration gives \eqref{kr:tail}, since the integral
+of the last term over $s>0$ equals
+$(c_m^2\gamma)^{-1}\|F\mathbf1_Z\|_{\rm HS}^2\le C_m v/\gamma$.
+\end{proof}
+
+\subsection{Comparison with the half-order Riesz mean}
+
+Write $R_\sigma(S,E)=\sum_j(E-\lambda_j(S))_+^\sigma$ for
+$\sigma>0$, with empty sum zero.
+
+\begin{proposition}\label{kr:count}
+Let $0<a\le1$ and take a finite-dimensional space $\mathcal V$
+of smooth compactly supported trials strictly negative at energy
+$a^2$. Use intervals and sections as in \eqref{ph:count}, with
+cores satisfying \eqref{kr:core}. For every $\epsilon>0$,
+\begin{equation}\label{kr:bound}
+ \pi\dim\mathcal V\le\sum_I |I|
+   \left(R_{1/2}(S_I,a^2)+a\epsilon p_I+a C_\epsilon v_I\right)
+                             + C_\epsilon\sum_I p_I ,
+\end{equation}
+where $C_\epsilon$ depends only on $m,\epsilon$.
+\end{proposition}
+
+\begin{proof}
+First let $a=1$. Write $R=(1+\Delta_S^D)_+^{1/2}$. We compare
+$R$ and $T$ on $S$, separating the blocks for $K$ and $Z$.
+The compression of $R-T$ to $K$ has at most $C_m p\ell(s)^{m+3}$
+singular values above $s$ for $0<s<1/2$. Here are the details
+of applying the interior argument of \cite[Lemma~5.1]{Phase}.
+For output in $K$ within $4\ell(s)$ of $\partial K$ use heat at
+time $\ell(s)$ on $S$ or on the full space. Insert an extra
+Dirichlet boundary at the edge of a wider layer of width
+$C'\ell(s)$, then truncate at fixed high energy. The Brownian
+displacement and free heat estimates of \cite[Section~4.2]{Phase}
+give rank $O_m(p\ell(s)^m)$ and error of any fixed power in
+$s$ by choosing the constants accordingly. For the interior
+part use the rational approximation of \cite[Lemma~4.2]{Phase}.
+The difference of the Dirichlet and free resolvent solutions
+is homogeneous in $K$. The interior cutoff is compactly supported
+there, so the commutator formula holds with the resolvent on $S$.
+Covering the transition region by grid cubes of side $c_m\ell(s)$
+takes $O_m(p)$ cubes, each with a larger interior ball as in
+\cite[Section~4.3]{Phase}. Taylor approximation uses at most
+$O_m(\ell(s)^m)$ coefficients per cube and the local errors sum
+in squares by bounded overlap. With $O_m(\ell(s)^2)$ poles
+and coefficients bounded by powers of $1/s$, this gives the
+asserted estimate. The same proof works on intervals when $m=1$.
+For $K=\varnothing$ this block is absent.
+
+On $Z$ both diagonal traces are $O_m(v)$ by the plane-wave
+formula for $T$ and $R\le e\exp(\Delta_S^D)$ with free heat
+domination. The squared Hilbert--Schmidt norm of the off-diagonal
+block of $R-T$ is therefore $O_m(v)$, since the square of either
+positive contraction is bounded by the contraction itself.
+
+For small $\delta>0$ keep spectral values of the diagonal
+differences of absolute size exceeding $\delta/3$, and truncate
+the off-diagonal block by singular values at this threshold,
+using the adjoint on the opposite block. This gives a real
+self-adjoint correction $J_0$. Put $D_0=|T+J_0|$. Then
+\begin{align*}
+ \|T+J_0-R\|&\le\delta,\qquad
+ \operatorname{rank}J_0\le C_m p\ell(\delta)^{m+3}+C_\delta v,\\
+ \operatorname{Tr}D_0&\le\operatorname{Tr}R+
+                      C_m p\delta\ell(\delta)^{m+3}+C_\delta v .
+\end{align*}
+Indeed the discarded diagonal trace norms are bounded by
+integrating the singular count on $K$ and by the full trace
+norms on $Z$. The off-diagonal correction is traceless.
+The negative part of $T+J_0$ has rank at most
+$\operatorname{rank}J_0$ by positivity of $T$ and norm at most
+$\delta$ by positivity of $R$. This also gives
+$\operatorname{rank}(D_0-T)\le2\operatorname{rank}J_0$.
+
+We use the correction of \cite[Proposition~5.2]{Phase} for
+$L'$ in place of $L_S$. Set $\gamma=\delta$ and
+$\alpha_0=\delta^{1/4}$, and let $Q$ project onto the positive
+spectrum of $L'-D_0^2-\alpha_0 D_0$. By \eqref{kr:tail} and
+monotonicity,
+\[
+         d'_T(\alpha_0)\le C_m p\ell(\delta)^{m+3}+C_\delta v .
+\]
+Changing a metric by rank $r_0$ changes the index by at most
+$3r_0$, by comparing the square and the linear term. Thus the
+same bound with enlarged constants applies to $\operatorname{rank}Q$.
+Since $D_0^2=(T+J_0)^2$ and $L'\le L_S+\delta I$, we have
+$L'-D_0^2\le4\delta I$, so
+$L'-D_0^2\le\alpha_0 D_0+4\delta Q$. For $\lambda=6\delta/\alpha_0$
+put $B=D_0+\lambda Q$. Cauchy--Schwarz and $\|D_0\|\le2$ give
+$\lambda(D_0 Q+Q D_0)\ge-\alpha_0 D_0-2\lambda^2 Q/\alpha_0$.
+Hence for sufficiently small $\delta$,
+\[
+             B^2+2\alpha_0 B\ge D_0^2+\alpha_0 D_0+
+                      (12\delta-72\delta^{5/4})Q\ge L' .
+\]
+Thus $d'_B(s)=0$ for $s\ge2\alpha_0$, and below this threshold
+$d'_B(s)\le d'_T(s)+3\operatorname{rank}(B-T)$.
+Also $\|B\|\le3$, so by Lemma~\ref{kr:trace},
+$\operatorname{Tr}(JMJ^*B)\le C_m p+4\operatorname{rank}(B-T)$.
+Inserting \eqref{kr:tail} and the trace and rank bounds into
+\eqref{kr:speed} gives
+\[
+ a'(B)\le\operatorname{Tr}R+C_m p\delta^{1/4}\ell(\delta)^{m+3}
+                   +C_\delta v,\qquad
+ \operatorname{rank}(B-T)\le C_\delta p .
+\]
+Choose $\delta$ to make the middle coefficient at most
+$\epsilon$. Compare through the common hemisphere multiplier at each
+cut, charging at most $\pi/2$ times the two ranks by
+\cite[(2.1) and Theorem~2.1]{Phase}. Applying
+Lemma~\ref{kr:transfer} and including its loss proportional
+to $\sum_I |I|v_I$ proves \eqref{kr:bound} at one.
+
+For $0<a\le1$ dilate all variables by $a$. Then $P(aK)\le P(K)$
+and the unit tube of $\partial(aK)$ has volume at most $C_m p$,
+by dilating a cover of $\partial K$ by $O_m(p)$ unit balls
+and enlarging to radius two. Also $|aZ|\le v$. The interval
+lengths acquire a factor $a$ and
+$a R_{1/2}(aS,1)=R_{1/2}(S,a^2)$. Adjusting $\epsilon$ by
+a dimensional factor proves the claim.
+\end{proof}
+
+\section{Finite perimeter in all dimensions}\label{bv:section}
+
+\begin{theorem}\label{bv:main}
+For each $d=m+1\ge2$ there is $c_d>0$ such that on every open
+$U\subset\mathbb R^d$ with $0<|U|<\infty$ and finite distributional
+perimeter $\Sigma=|D\mathbf1_U|(\mathbb R^d)$,
+\[
+ N_U(k^2)\le L_{0,d}|U|k^d-c_d\Sigma k^{d-1}
+                         \qquad(k\ge k_0(U)).
+\]
+\end{theorem}
+
+The Dirichlet embedding is compact even for unbounded $U$ by
+local compactness and the uniform $L^2$ tail estimate from
+H\"older and the Sobolev embedding into some $L^p$, $p>2$.
+The perimeter is positive since an integrable function of zero
+variation is zero. The selection of packet centers and the two localizations in
+this section follow \cite[Sections~9--10]{Phase}. We adapt them
+to a smoothed comparison with a small remainder.
+The theorem does not require control of the
+topological boundary. Our comparison uses a smooth set that may
+miss parts of the open set. The joint estimate of
+Section~\ref{kr:section} will control their contribution.
+
+\subsection{A comparison set at the wavelength scale}
+
+Write $V=kU$, $\mu=|D\mathbf1_V|$ and $P=k^m\Sigma$.
+Let $\kappa$ be a radial nonnegative smooth probability density,
+positive on the open unit ball and zero outside, and put
+$\kappa_h(z)=h^{-d}\kappa(z/h)$ for fixed $0<h<1/10$. Set
+\[
+  b=\kappa_h*\mathbf1_V,\qquad
+  A=\{b>\lambda\},\qquad 1/4<\lambda<1/3.
+\]
+Since $b$ vanishes at infinity, $A$ is bounded. By Sard and
+coarea we may choose a regular level in this range with
+$P(A)\le24P$, where $P(A)$ denotes perimeter. Indeed
+$\int|\nabla b|\le P$. The level may depend on $k$.
+By the translation bound for functions of bounded variation,
+\begin{equation}\label{bv:volume}
+ |A\triangle V|\le4\|b-\mathbf1_V\|_1\le4hP .
+\end{equation}
+
+We need the stronger one-sided estimate
+\begin{equation}\label{bv:miss}
+                       |V\setminus A|=o(P)
+                         \qquad (k\to\infty)
+\end{equation}
+for \emph{each fixed} $h$. For any Borel $Y$, write $Y_r$ for
+its open $r$-neighborhood. For $|w|\le h$,
+\begin{equation}\label{bv:moving}
+ \int_Y|\mathbf1_V(p-w)-\mathbf1_V(p)|\,dp
+                                      \le h\mu(Y_{2h}).
+\end{equation}
+This follows by mollifying at radius less than $h$, integrating
+along the segments and passing in $L^1$. In particular
+$|Y\cap(V\setminus A)|\le 2h\mu(Y_{2h})$.
+
+At reduced boundary points $z$ let $v_z(p)=-(p-z)\cdot\nu(z)$
+for the outer normal $\nu(z)$. For every fixed $R,a>0$, except
+on perimeter mass $o(P)$, we have
+\begin{equation}\label{bv:flat}
+     |(V\triangle\{v_z>0\})\cap B_R(z)|<a .
+\end{equation}
+Indeed the normalized dilates converge in measure on balls to
+the tangent half-space at perimeter-almost every original point
+by De Giorgi's theorem \cite[Remark~3.3 and Theorem~3.10]{Caniato}.
+Use dominated convergence on the original perimeter measure.
+At points satisfying \eqref{bv:flat}, on $B_{R-h}(z)$ the function
+$b$ differs by at most $\|\kappa_h\|_\infty a$ from
+$\Phi(v_z(p)/h)$, where $\Phi(t)=\int_{w_1<t}\kappa(w)\,dw$.
+This function is strictly increasing on $(-1,1)$ with
+$\Phi(0)=1/2$.
+
+For $R=10$ take a maximal one-separated family of points satisfying
+\eqref{bv:flat} and $\mu(B_1(z))\ge\omega_m/2$. The latter
+restriction also loses only $o(P)$ mass by
+\cite[Corollary~3.11]{Caniato}. The family is finite with
+$O(P)$ members, by bounded overlap of their unit balls.
+For $a$ sufficiently small in terms of $h$,
+$A$ contains the positive half of each concentric ball of radius
+two in the respective tangent coordinates. The missed volume
+in these balls is thus $O(aP)$. For the complement $Y$ of
+their union, $Y_{2h}$ contains none of the eligible points.
+By \eqref{bv:moving} the missed volume there is $o(P)$.
+Let $a\downarrow0$ after taking the limsup to obtain
+\eqref{bv:miss}.
+
+\subsection{Exceptional supports in the smoothing}
+
+Fix an axial unit vector $e$ with
+$q(z)=|\operatorname{proj}_{e^\perp}\nu(z)|>0$ for
+perimeter-almost every point. Denote the transverse sections of
+$A$ by $K(x)$. Let $Z_1$ be the unit neighborhood of $\partial A$.
+Then $|Z_1|\le C_{d,h}P$. Moreover, for each fixed $H>10$ and
+$0<\rho<1$, there is a measurable set $Y$ of volume $o(P)$ in
+full space such that every point within $H$ of $\partial A$
+outside $Y$ has a plane satisfying \eqref{ph:local} for $K(x)$
+in the transverse ball of radius $2H$ about that point.
+
+For the first assertion take a maximal one-separated family $p_i$
+on $\partial A$. Since $b(p_i)=\lambda$, the two parts of
+$B_h(p_i)$ in $V$ and its complement each have volume at least
+$c_d h^d$. The $L^1$ Poincar\'e inequality on that ball gives
+$\mu(B_h(p_i))\ge c'_d h^m$. These balls are disjoint,
+proving the volume bound by covering with balls of radius two.
+
+Fix $q_0>0$ and use \eqref{bv:flat} with $R=20H+100$.
+Choose $0<\sigma<\rho q_0/4$. For $a$ sufficiently small in
+terms of $h,\sigma$, setting $t_\lambda=h\Phi^{-1}(\lambda)$,
+we have on $B_{R-h}(z)$
+\[
+   \{v_z>t_\lambda+\sigma\}\subset A,\qquad
+   \{v_z<t_\lambda-\sigma\}\subset\mathbb R^d\setminus\overline A .
+\]
+The choice is uniform by compactness of the interval of levels
+and strict increase of $\Phi$ there. For each $p_i$ with such a
+point $z$ in $B_h(p_i)$ and $q(z)\ge q_0$, slice these inclusions
+at any height. The signed transverse distance is
+$(v_z-t_\lambda)/q(z)$. This gives the assertion throughout
+$B_{H+2}(p_i)$. The remaining $p_i$ number at most
+\[
+       C_{d,h} k^m |D\mathbf1_U|\{q<q_0\}+o(P)
+\]
+by the disjoint-ball lower bound, using the corresponding normal
+on $U$. Covering by their $(H+2)$-balls and then sending $q_0$
+to zero gives the asserted $Y$, choosing the covers diagonally.
+In particular the argument tolerates arbitrarily small positive
+$q(z)$. Since $\partial K(x)$ is contained in the slice of
+$\partial A$, this covers all the near-boundary supports required
+in Section~\ref{se:ingredients}.
+
+\subsection{Comparisons containing the trials}
+
+Take a bounded open section $S$ containing $K=K(x)$, with
+$Z=S\setminus K$ and $v=|Z|$. Use \eqref{kr:forms} and
+\eqref{kr:norm} at a fixed small $\gamma>0$. We record how
+\eqref{ph:gain} is used when $Z$ need not be empty. If
+\eqref{ph:local} holds for $K$ with exceptional region $Y(x)$,
+then for $u\in H^1_0(S)$ we have, after at most
+$C_{\theta,c,w,\gamma}(|Y(x)|+v)$ conditions,
+\begin{align}
+ &\|\mathbf1_{S^c}\alpha(D)g\|^2-\|\Pi(D)g\|^2+
+ c\|\mathbf1_{\{\operatorname{dist}(\cdot,\partial K)<w\}}\psi(D)g\|^2
+ \notag\\
+ &\hspace{35mm}\le \theta c\|g\|^2+\theta c\,\mathcal G^2 .
+                                                        \label{bv:local}
+\end{align}
+Here $g$ uses the zero extension of $u$ from $S$.
+Indeed use the same localization with the exterior of $K$,
+which contains $S^c$. The only additional terms are the finitely
+many penalties after commuting the cutoffs. Their part coming
+from $(1+\Delta)(\mathbf1_K J^*u)$ vanishes by distributional
+support, just as for \eqref{ph:gain}. The other parts are the
+convolutions of $\mathbf1_Z J^*u$ with the fixed kernels
+$(1+\Delta)\varphi_j$ of \cite[Lemma~9.3]{Phase}. Each such map
+from $L^2(Z)$ has squared Hilbert--Schmidt norm at most $C_j v$.
+By \eqref{kr:mass}, removing right singular vectors above a
+sufficiently small fixed threshold makes their total contribution
+at most $\theta c\,\mathcal G^2$, including the penalty coefficients.
+The cutoff squares sum to one. No derivative of the indicator
+is estimated here.
+
+Take lists of $M_0$ centers as in Section~\ref{se:ingredients},
+with unit balls in $K$ and distances at most five from $\partial K$.
+Choose $\tau>0$ with $12\tau<p_*/2$. In \eqref{bv:local} take
+$w=7$, $\theta=\tau^2/32$, then sufficiently small $c$ and
+$\epsilon=c\tau/2$. Use $B=T-\epsilon F_S$.
+For the modified potential $L'$ put $d'_B(s)=n_+(L'-B^2-sB)$.
+We have $L'\le T$ and $d'_B(s)=0$ for $s\ge2$. On each positive
+direction defining $d'_B(s)$,
+\[
+    (1-\gamma)\|\Pi(D)g\|^2+\gamma\|\mathbf1_Z MJ^*u\|^2
+                    \le T[u],\qquad
+    \|g\|^2\le\mathcal G^2\le 3T[u]\le6 B[u] .
+\]
+Here $M$ in the norm denotes the frequency projection of
+Section~\ref{kr:section}. Using \eqref{bv:local}, the packet
+cross term bound and $0\le H_+\le (|D|^2-1)_+$ gives
+\[
+ (L'-B^2)[u]\le
+       (2\theta c+\epsilon^2/c+\gamma)\|g\|^2
+          -(1-\theta c)\gamma\|\mathbf1_Z MJ^*u\|^2 .
+\]
+In this application the collar surrounding $\partial K$ contains
+the supports of the compact bumps. Since
+$2\theta c+\epsilon^2/c=5c\tau^2/16$, taking
+$\gamma<c\tau^2/48$ puts the coefficient of $\|g\|^2$ below
+$2\tau\epsilon/3=c\tau^2/3$. Hence $d'_B(4\tau\epsilon)$ is bounded by
+the number of conditions.
+
+Set $s_0=\sqrt\gamma<4\tau\epsilon$. Apply \eqref{bv:local} also
+to the empty list with $\theta_0=1$ and sufficiently small
+$c_0<s_0/16$ to bound $d'_T(s_0)$ by its number of conditions,
+since $3(2c_0+\gamma)<s_0$ for small $\gamma$. Take the union
+of the exceptional sets from the two applications. Above
+$4\tau\epsilon$ use monotonicity of $d'_B$. Below it use
+$d'_B(s)\le d'_T(s)+3M_0$, monotonicity of $d'_T$ above $s_0$,
+and \eqref{kr:tail} up to $s_0$. As $B\le T$, the trace
+estimate of Lemma~\ref{kr:trace} gives the following bound for
+the full speed in \eqref{kr:speed}, including the term proportional
+to $v$ in the dimension loss:
+\begin{equation}\label{bv:speed}
+ b_m |K|-\tfrac12\epsilon p_*M_0+
+    C_m p\big(\gamma+\sqrt\gamma(1+|\log\gamma|)^{m+3}\big)
+                 +C_\gamma\big(v+|Y(x)|\big),
+\end{equation}
+where $p$ can be taken as the sum of the three quantities in
+\eqref{kr:core}. The rank term contributes only
+$12\tau\epsilon M_0$. In particular the packet gain is independent
+of $h,\gamma$.
+
+\subsection{Summation}
+
+\begin{proof}[Proof of Theorem~\ref{bv:main}]
+Fix $l>1$ with $p_*l/2>4$. By Fubini and spherical averaging
+choose $e$ as above with $|\nu\cdot e|\le1/(10l)$ on a set of
+perimeter measure at least $c_{d,l}P$. Use the same direction
+under all dilations. Take $R_0=10l+20$. From this set choose
+a maximal $R_0$-separated family satisfying \eqref{bv:flat} with
+$R=2R_0$ and $\mu(B_{R_0}(z))\le 2\omega_m R_0^m$.
+These restrictions remove $o(P)$ mass. Here $a>0$ is small enough
+that $A$ contains all points of depth greater than $1/4$ and
+excludes those of depth below $-1/4$ on $B_{R_0}(z)$, where
+the convolution comparison holds since $R_0<2R_0-h$. Use a
+compact subset with at least half the available mass before
+packing. There are $J_*\ge c'_{d,l}P$ selected points, with
+constant independent of $h$.
+
+At each selected point use an axial interval of length $l$
+centered at its height. We say that a packet is active on this interval, and we call
+the interval an activation. Shift the transverse center three inward
+along the normalized transverse projection of its inward normal.
+At every height of the interval its transverse unit ball has depth
+at least $3\sqrt{1-(10l)^{-2}}-1-1/20>1/4$, and moving five
+in the opposite direction gives depth less than $-1/4$.
+Thus it gives an admissible center for $K(x)$ throughout, and
+simultaneous centers are separated by at least three by the
+original separation.
+
+For a finite space of smooth compactly supported strictly
+negative trials on $V$, take an axial interval containing their
+supports and all activations in its interior. Cut at the
+activation endpoints and subdivide for the common support
+distance to $V^c$. At a representative height use as $S$ the
+set $K(x)\cup(V_x\cap B)$, where $B$ is a large transverse
+open ball containing all projected trial supports with positive
+margin. This keeps $S$ bounded even if
+$V$ is unbounded. For $v$ in the bound use
+$|(V\setminus A)_x|$. For the unit tube use the slice volume
+$|(Z_1)_x|$. The sliced perimeters $P(K(x))$ are measurable
+by the variation formula on a countable dense set of test fields,
+and integrate to at most $24P$ by mollification, lower
+semicontinuity and Fatou. Specifically, approximate $\mathbf1_A$
+by smooth convolutions, bound the integral of the norm of their
+transverse gradients by $P(A)$ and pass to a subsequence
+converging in transverse $L^1$ at almost every height.
+Thus we can choose representatives by the average of the upper
+bound in \eqref{bv:speed}. The joint restriction is imposed
+after these choices and before interpolation of the trials.
+Inserting and removing the packets costs at most $2\epsilon J_*$ in total.
+
+Applying Lemma~\ref{kr:transfer}, using \eqref{bv:volume},
+\eqref{bv:miss} and $|Y|=o(P)$, gives
+\begin{align*}
+ \pi N_V^{<}(1)
+ &\le b_m |V|-\epsilon(p_*l/2-2)J_*+4b_m hP\\
+ &\quad+C_{m,h}P\big(\gamma+\sqrt\gamma(1+|\log\gamma|)^{m+3}\big)
+                                  +o_{h,\gamma,U}(P).
+\end{align*}
+Indeed the bound is uniform in every trial choice, since all
+nonnegative volume errors are bounded by their integrals on
+the whole line. First choose $h$ small, then $\gamma$ small,
+retaining a fixed dimensional fraction of the saving for large
+$k$. Passing down from higher frequencies yields the closed count.
+\end{proof}
+
+\section{Longitudinal stretching and a partially regular wall}\label{fr:stacks}
+
+In this section let $d=m+1\ge2$ and write
+$U_L=\{(Lx,y):(x,y)\in U\}$. We consider a fixed nonempty open
+$U\subset(0,1)\times B_{R_0}^m$ with $S_x=U_x$ convex or empty
+for almost every $x$. No continuity in $x$ is implicit.
+By the wall we mean the union over the heights $x$ of the boundaries of the sections at those heights.
+We first separate the bounded frequencies from the high frequencies.
+For earlier partially semiclassical limits see
+\cite[Theorem~1.8]{FL} on collapsing convex sets,
+\cite[Theorem~2]{BlanchiPlanar} on stretched planar domains and
+\cite[Lemma~4.1 and Section~6]{Stretch} on smooth families.
+Here the motion of the convex sections may be arbitrary.
+For $d=2$ strict Dirichlet P\'olya at all frequencies is already
+known for every stack and every $L>0$, by
+\cite[Theorem~1.1]{BS}.
+
+\begin{proposition}\label{fr:limit}
+Locally uniformly for $k>0$,
+\begin{equation}\label{fr:profile}
+ \lim_{L\to\infty}\frac{N_{U_L}(k^2)}{L}
+     =\frac1\pi\int_0^1 R_{1/2}(S_x,k^2)\,dx ,
+ \qquad R_{1/2}(S,E)=\sum_i(E-\lambda_i(S))_+^{1/2}.
+\end{equation}
+Here $(v)_+=\max(v,0)$. The sum is zero on empty sections. In dimension three,
+for each $K<\infty$ strict Dirichlet P\'olya holds on $U_L$ for all
+$0<k\le K$ once $L$ is sufficiently large.
+\end{proposition}
+
+\begin{proof}
+Fix $k>0$, $D>0$ and an open box $Y$ containing $\overline{B_{R_0}^m}$.
+Cut $(0,L)$ into intervals of length $D$ and possibly a shorter
+remainder. For a lower bound use the strict Dirichlet counts on the
+open pieces. For an upper bound restrict zero extensions to the
+intervals times $Y$. Use all $H^1$ functions on each box vanishing
+almost everywhere off the piece, with no condition at the axial ends,
+and take the maximal dimension on which energy is at most $k^2$ times
+mass. The form spaces are closed in $H^1$ with compact embedding into
+$L^2$. Both bounds on each piece are at most the Neumann count for
+$(0,D)\times Y$, including on the remainder by separation.
+
+For an original height $x$ assign the counts of the cell containing
+$Lx$, breaking ties arbitrarily and assigning zero on the remainder.
+Translate the corresponding full box to $(0,D)\times Y$. For almost
+every $x$ the translated indicator converges in $L^1$ to
+$\mathbf1_{S_x}(y)$ as $L\to\infty$. Indeed apply Lebesgue
+differentiation to the section indicators in $L^1(Y)$ over intervals
+of length $D/L$ containing $x$. Equivalently, apply scalar
+differentiation to their distances from a countable dense subset of
+$L^1(Y)$ and use the triangle inequality. Also every compact subset
+of $(0,D)\times S_x$ is eventually in the translated open piece,
+by openness of $U$.
+
+At such a height the upper count has limsup at most the product
+count with Neumann ends and Dirichlet transverse condition on $S_x$.
+Indeed along a subsequence realizing the limsup take orthonormal
+bases of the counted subspaces. By compactness they have limits
+along a further subsequence weakly in $H^1$ and strongly in $L^2$.
+The limits vanish almost everywhere off $(0,D)\times S_x$ by
+convergence of the indicators and strong convergence. If $S_x$ is
+empty the dimension must be zero. Otherwise their transverse slices
+belong almost everywhere to $H^1_0(S_x)$ by the zero extension
+characterization for Lipschitz sets, since $S_x$ is open convex.
+Weak lower semicontinuity preserves the energy bound on the span.
+The lower count has liminf at least the strict Dirichlet product
+count by compact smooth approximation and the interior inclusion.
+
+The assigned counts are step functions. The product counts are
+measurable as well, since strict sublevels of each transverse
+eigenvalue are open by compact trials, taking eigenvalues infinite
+on empty sections. Integrate over $x$ and apply Fatou's lemma in
+both directions using the box bound. Since each full cell has
+original length $D/L$ and the remainder contributes $O(1/L)$ after
+normalization, the limiting bounds are the respective integrated
+product counts divided by $D$. For each transverse eigenvalue
+$\mu\le k^2$ both axial counts differ from $D\sqrt{k^2-\mu}/\pi$
+by at most one, including ties. There are at most $N_Y(k^2)$ such
+modes. Let $D$ tend to infinity. This gives \eqref{fr:profile}.
+The right side is continuous by the same fixed box bound, so
+monotonicity in $k$ and a finite grid give local uniformity.
+
+For $m=1,2$ each nonempty convex section satisfies the counting
+bound by the interval formula or Tang and Wang
+\cite[Theorem~1.2]{TW}. Integrating against
+$\tfrac12(k^2-E)^{-1/2}$ for $0<E<k^2$ gives
+$R_{1/2}(S_x,k^2)<b_m|S_x|k^{m+1}$, with strictness already below
+the first eigenvalue. Use $b_m=\pi L_{0,d}$ and compactness of the
+frequency range $[1/R_0,K]$ when nonempty. The count is zero at
+$0<k\le1/R_0$ by the transverse slab of width $2R_0$.
+\end{proof}
+
+\subsection{Estimates for lists of centers}\label{fr:lists}
+
+Work at energy one on $F=kU_L$. For the packets in
+Section~\ref{se:ingredients}, take a list of $M$ centers at mutual
+distances at least three and the comparison $B=T-\epsilon F_S$.
+Fix any $w\ge5$. A center is good if its open unit ball lies inside
+$S$ and its distance to the boundary is at most $w$. Write $M_b$
+for the number of other centers. For some fixed $\epsilon\in(0,1/2)$
+depending on $m,w$ and the chosen functions, the following estimate
+holds for almost every $x$ with $S=kS_x$, uniformly over the lists.
+\begin{equation}\label{fr:listbound}
+ a(B)\le b_m k^m |S_x|-\tfrac12 p_*\epsilon M+7M_b+e_k(x),
+ \qquad \int_0^1 e_k(x)\,dx=o(k^{m-1}).
+\end{equation}
+The nonnegative measurable error can also be chosen to bound
+$\int_0^\infty d_T(s)\,ds$.
+
+Indeed apply \cite[Lemmas~9.4 and 9.5]{Phase} first to the good
+sublist. In place of the distance five there use $w$, taking
+collar width $w+2$ in the localization. The supports of the
+translated compact functions are then in the collar. The disjoint
+unit balls lie in the inner layer of width $w+1$ and hence their
+number is bounded by $C_{m,w} P(S)$ by coarea, where $P$ is
+surface area. These are the two uses of the distance in that proof.
+The choice of $\epsilon$ is independent of the ratio of outer to
+inner radii. Write $r(S_x)$ for inradius, zero on empty sections.
+For fixed $r_0>0$ the error on sections with
+$r(S_x)\ge r_0$ is uniformly $o_{r_0}(k^{m-1})$, since such sections
+contain a ball of radius $r_0$ and lie in its concentric ball of
+radius $2R_0$ before scaling. For $0<r(S_x)<r_0$ use the rough
+bound in that lemma, absorbing the good center count at cost
+$C_{m,w}P(S)\le C_{m,w,R_0}k^{m-1}$. This gives the claimed error
+by letting $r_0$ decrease to zero.
+In detail the inradius is measurable by compact ball tests. Use a
+sequence of cutoffs $r_0\downarrow0$ sufficiently slowly as $k$
+increases so that the first error divided by $k^{m-1}$ tends to zero.
+For the empty list this bounds the speed integral since
+$\operatorname{Tr}T=b_m|S|$.
+
+For $m=1$ use $P(S)=2$ on nonempty intervals. The small-threshold
+bound of \cite[Lemma~5.1]{Phase} on intervals of inradius at least
+one follows as in \cite[Section~10, (10.1)]{Phase} since the unit
+neighborhood of two endpoints has length at most four. The half-line
+estimate has no tangential variables. In the localization of
+\cite[Lemma~9.4]{Phase} there are no exceptional grid cells on a
+sufficiently long interval, since every fixed neighborhood of
+either endpoint eventually sees just that half-line. Thus the same
+proof gives the stated good-list and empty-list bounds.
+
+Finally adding $M_b$ packets decreases the trace and increases each
+positive index by at most $3M_b$ by rank. The index still vanishes
+for $s\ge2$, since $2B\ge T\ge 1+\Delta_S^D$ in forms. This proves
+\eqref{fr:listbound}, since $6+p_*\epsilon/2\le7$.
+
+\subsection{A wall regular only on a set of positive measure}
+
+Write $y=(z,t)\in\mathbb R^{m-1}\times\mathbb R$. For $m=1$ use
+a single $z$ of mass one.
+
+\begin{theorem}\label{fr:patch}
+Suppose that on a measurable set $E$ of pairs $(x,z)$ of positive
+$m$-dimensional measure the line above $z$ meets the convex section
+$S_x$ in a nonempty interval of upper endpoint $u(x,z)$. Assume
+for a fixed $H<\infty$ that
+\[
+       |u(x,z)-u(x',z)|\le H|x-x'|
+                   \qquad ((x,z),(x',z)\in E).
+\]
+Then there are $c,K>0$ such that
+\begin{equation}\label{fr:patchcount}
+ N_{U_L}(k^2)\le L_{0,d}|U_L|k^d-c L k^m
+                         \qquad(k\ge K,\ L\ge1).
+\end{equation}
+For $d=3$ strict Dirichlet P\'olya therefore holds on $U_L$ at every
+positive frequency once $L$ is sufficiently large.
+\end{theorem}
+
+\begin{proof}
+By restricting $E$ to a subset of positive measure we can assume
+there are $\gamma,b_0>0$ such that
+\[
+      B_{\gamma b}^m((z,u(x,z)-b))\subset S_x
+                \qquad(0<b<b_0,\ (x,z)\in E).
+\]
+Indeed there is an interior ball centered directly below each
+endpoint. Select a fixed rational drop and radius on a set of
+positive measure and interpolate by convexity with the endpoint.
+The upper endpoint is measurable by testing rational vertical
+coordinates, and compact ball inclusion is open in center and height.
+
+Fix $l>1$ with $p_*l/2>4$. Divide $(0,1)$ into full intervals $I$
+of length $l/(kL)$ plus a remainder. For fixed $0<\eta<1/2$ set
+\[
+ E_z=\{x:(x,z)\in E\},\qquad Z_I=\{z:|E_z\cap I|\ge(1-\eta)|I|\},
+\]
+discarding null exceptional lines. For all sufficiently large $k$,
+uniformly in $L\ge1$, $\sum_I|I||Z_I|\ge |E|/2$.
+Indeed the indicators of $\bigcup_I I\times Z_I$ converge almost
+everywhere to $\mathbf1_E$ by differentiation on each line and
+Fubini, along every sequence of meshes tending to zero.
+In each $Z_I$ take a maximal $3/k$-separated family. By covering,
+its size is at least $c_m k^{m-1}|Z_I|$. For each selected $z$
+choose $x_0\in E_z\cap I$ and use the fixed center
+\[
+       (kz,k u(x_0,z)-b_*),\qquad b_*=Hl+2/\gamma+1,
+\]
+over the entire scaled interval of length $l$. On $E_z\cap I$
+the drop below the scaled endpoint is between $b_*-Hl$ and
+$b_*+Hl$, so for large $k$ the center is good with
+$w=\max(5,b_*+Hl+1)$. Count it as bad everywhere else.
+Use no centers on the remainder.
+
+Let $J_*$ count all these activations, so $lJ_*\ge c_m L k^m |E|$
+after adjusting the constant. For a finite space of smooth compact
+strictly negative trials at energy one on $kU_L$, subdivide each
+scaled interval further to lengths below half the common support
+distance to the complement. On each subinterval choose a section
+where \eqref{fr:listbound} holds and its measurable right side is at
+most its average. By the distance bound the chosen section contains
+the transverse supports over the closed subinterval with positive
+margin. At each cut we can use the intersection of the two adjacent sections. This construction
+uses only the trial assertion of \cite[Proposition~2.3]{Phase}.
+The extra subdivisions have zero cost. Each activation costs at
+most $2\epsilon$ at its two ends, passing through the empty list if
+necessary. With $N^{<}$ denoting the strict count, density gives
+\[
+ \pi N^{<}_{U_L}(k^2)\le b_m L k^{m+1}|U|
+       -\big[\epsilon(p_*l/2-2)-7\eta l\big]J_*+o(Lk^m).
+\]
+Indeed the total bad duration is at most $\eta l J_*$, and the
+error integrates to $kL\int_0^1 e_k(x)\,dx$. First fix $l,w$ and
+$\epsilon$, then choose $\eta$ small and finally $k$ large.
+Pass down from higher frequencies to include equality. The last
+assertion follows from Proposition~\ref{fr:limit}.
+\end{proof}
+
+\section{Short excursions of the sections}\label{fr:excursions}
+
+The previous packets give a saving when the wall remains nearby
+for long enough to pay for both changes of the comparison.
+For short intervals we use compactly supported functions to make
+the cost at both ends zero. The vanishing of a coefficient at these
+ends also supplies a gain from the longitudinal derivative.
+
+\begin{proposition}\label{fr:short}
+Given $0<\omega<1$ there are $R>1$, $0<\delta<1$ and $\kappa>0$
+depending only on $m,\omega$ with the following property.
+Let $H>0$ and let $V\subset(0,H)\times\mathbb R^m$ be nonempty,
+bounded and open.
+Let $e(x)$ be a nonnegative integrable majorant of the speed integral
+$\int_0^\infty d_T(s)\,ds$ for almost every section $V_x$.
+Take finitely many disjoint open intervals $I\subset(0,H)$
+of length at most $\delta$. On each choose $M_I$ disjoint open
+transverse balls of radius $R$. Each ball is to miss the actual
+sections at both endpoints, and its closure must lie in the section
+for a set of heights in $I$ of measure at least $\omega|I|$.
+Then
+\begin{equation}\label{fr:shortcount}
+ \pi N_V^{<}(1)\le b_m|V|-\kappa\sum_I |I|M_I+3\int_0^H e(x)\,dx .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Fix a real smooth function compactly supported in the unit ball,
+of unit $L^2$ norm. Dilate it unitarily by $R$ and multiply by a
+constant to get $\eta$ with $\varphi=(1+\Delta)\eta$ of norm one.
+By scaling, the normalizing constant is bounded by two for $R$
+large and $\|\nabla\eta\|+\|\nabla\varphi\|\le C_m/R$.
+On a chosen interval write $M=M_I$, translate $\eta,\varphi$ to
+the given balls, and set
+\[
+       \Phi b=\sum_{i=1}^M b_i\varphi_i,\qquad P=\Phi\Phi^* .
+\]
+Thus $P$ is an orthogonal projection in the full transverse space.
+Use $\mathcal T=f(|D|^2)$ for the whole-space hemisphere multiplier.
+For a representative section $S$ and restriction $J$ use
+\begin{equation}\label{fr:metric}
+   P_S=JPJ^*,\qquad
+   B=J(I-\epsilon P)\mathcal T(I-\epsilon P)J^* ,
+                 \qquad 0<\epsilon<1/2 .
+\end{equation}
+Both $B$ and $T$ are nonnegative contractions and
+$\operatorname{rank}(B-T)\le2M$. For a fixed list the compressions
+from adjacent sections to the trace space agree. At either endpoint
+of a selected interval, $P$ vanishes on the zero extensions of the
+actual trial traces. The compressed metric there agrees with the
+hemisphere compression, including for two adjacent intervals with
+different lists. Use the unmodified $T$ elsewhere.
+
+\smallskip
+\noindent\emph{A relative estimate.}
+For $u\in H^1_0(S)$ put $a=\Phi^*J^*u$ and
+$g=W(|D|^2)^{1/2}J^*u$ as in Section~\ref{se:ingredients}.
+Then
+\begin{equation}\label{fr:relative}
+ \|\Phi^*(\mathcal T-I)J^*u\|\le C_m R^{-1}\|g\| .
+\end{equation}
+Indeed
+\[
+       \frac{|(f(r)-1)(1-r)|}{\sqrt{W(r)}}\le C\sqrt r
+                   \qquad (r\ge0),
+\]
+with the quotient defined as zero at $r=1$. Use Plancherel to pair
+$g$ with this multiplier, with its sign restored, applied to
+$\sum_i b_i\eta_i$. Its norm is at most $C_m\|b\|/R$ by disjointness
+of the gradient supports. Take the supremum over unit vectors $b$.
+The factor $1-r$ cancels the singularity at the threshold.
+
+Let $M_{\rm in}$ count the balls whose closures lie inside $S$.
+Since $|1-f(r)|\le\sqrt r$, we have
+$\|(\mathcal T-I)\varphi_i\|\le C_m/R$. Expanding the trace gives
+\begin{equation}\label{fr:trace}
+       \operatorname{Tr} B
+       \le b_m |S|-\epsilon M_{\rm in}
+                         +C_m(\epsilon/R^2+\epsilon^2)M .
+\end{equation}
+In fact $2\langle J\varphi_i,J\mathcal T\varphi_i\rangle\ge
+\|J\varphi_i\|^2-\|(\mathcal T-I)\varphi_i\|^2$, and the trace of
+$JP\mathcal T PJ^*$ is at most $M$.
+
+\smallskip
+\noindent\emph{The kinetic energy.}
+Set $L_S=1+\Delta_S^D$. In the form on the selected interval
+replace the longitudinal kinetic matrix by $K=I-\gamma P_S$ and
+the potential $L_S$ in the negative term by $L'_S=L_S-P_S$, with
+$\gamma=\delta^2/\pi^2$. This does not increase the integrated form
+on the trials. Indeed, on the whole interval each coefficient path
+$a(x)$ of a trial vanishes at both ends and hence
+\[
+           \int_I\|a(x)\|^2\,dx\le\gamma\int_I\|a'(x)\|^2\,dx .
+\]
+After subdivision for representative sections as in
+Section~\ref{se:ingredients}, sum the integrals over the subintervals
+before applying this inequality on the original interval. The
+coefficients need not vanish at the additional cuts. The zero
+extensions pair with the same ambient functions throughout.
+
+For the modified form a valid speed bound is
+\begin{equation}\label{fr:modspeed}
+ \operatorname{Tr} B+2\gamma M+\int_0^\infty d'(s)\,ds,\qquad
+       d'(s)=n_+(L'_S-B^2-sB).
+\end{equation}
+To verify this, use the interpolation and finite-dimensional
+enlargement of \cite[Proposition~2.3]{Phase}. The modified kinetic
+and potential forms are continuous in $H^1$, so the strict
+negative margin persists under sufficiently fine interpolation.
+On the finite space $X$ write subscripts $X$ for compression.
+Use the metric $M_X=B_X+\lambda I$ with the common regularization
+of that proof, so $M_X^2\ge (B^2)_X$ and $\lambda\dim X\to0$.
+Change positions by $v=K_X^{1/2}u$. Now the kinetic matrix is
+the identity and the potential and metric are conjugated on both
+sides by $K_X^{-1/2}$. The metric trace is bounded by
+\[
+      \operatorname{Tr} K_X^{-1}M_X
+                    \le\operatorname{Tr} B+2\gamma M+o(1)
+\]
+since $K_X^{-1}-I$ has rank at most $M$, norm at most $2\gamma$,
+and $B\le I$. By congruence the speed index uses
+\[
+ (L'_S)_X-M_X K_X^{-1} M_X-sM_X
+                    \le (L'_S)_X-(B^2)_X-sB_X .
+\]
+At each end pull back the terminal quadratic form and the metric
+from the image of the trace space under $K_X^{1/2}$ to the original
+trace coordinates. The boundary phase uses generalized eigenvalues,
+unchanged by this simultaneous congruence. Explicitly, for the
+inclusion $i$ of the trial trace space into $X$, put $D_*=K_X^{1/2}i$.
+Then
+\[
+        D_*^* K_X^{-1/2}M_X K_X^{-1/2}D_* = i^*M_X i .
+\]
+Only the span of the trial traces is needed. The stationary value of
+the integrated form at prescribed terminal position also pulls back
+by this same map. Thus the comparison at a cut uses the original
+compressed metrics with the same addition $\lambda I$ on both
+sides. This proves \eqref{fr:modspeed} by the iteration and limit in
+that proposition.
+
+\smallskip
+\noindent\emph{The extra speed integral.}
+Expansion and \eqref{fr:relative} give
+\[
+ \|(B-T)u\|\le C_m\epsilon(\|a\|+R^{-1}\|g\|).
+\]
+Since $\|Tu\|\le\|g\|$, Cauchy's inequality yields, writing forms
+with square brackets,
+\[
+ (L'_S-B^2)[u]\le (L_S-T^2)[u]-\tfrac12\|a\|^2
+                        +C_m(\epsilon^2+\epsilon/R)\|g\|^2 .
+\]
+Also
+\[
+ B[u]=\|\mathcal T^{1/2}(I-\epsilon P)J^*u\|^2
+                    \ge\tfrac34 T[u]-3\epsilon^2\|a\|^2 .
+\]
+Take $6\epsilon^2\le1/2$. Since $L_S\le T$, $d'(s)=0$ for $s\ge2$.
+On any positive direction for $d'(s)$, $L_S[u]>0$, so
+$\|g\|^2\le2T[u]$ as in \cite[(9.12)]{Phase}. Subtracting $sB$ in
+the preceding form estimate gives
+\[
+        d'(s)\le d_T(s/2)
+       \qquad\big(s_0=C'_m(\epsilon^2+\epsilon/R)\le s\le2\big)
+\]
+for sufficiently large $C'_m$. Indeed on each such positive
+subspace the form is bounded above by $L_S-T^2-(s/2)T$.
+Below $s_0$ use $d'(s)\le d_T(s)+7M$ by rank, since the potential,
+the square and the linear term change by ranks at most $M,4M,2M$.
+Thus the integral in \eqref{fr:modspeed} is at most
+$3e(x)+7s_0M$. Together with \eqref{fr:trace} this bounds the speed by
+\[
+ b_m |S|-\epsilon M_{\rm in}
+              +C_m(\gamma+\epsilon^2+\epsilon/R)M+3e(x) .
+\]
+First choose $R$ large, then $\epsilon$ small, then $\delta$ small
+so the coefficient of $M$ is at most $\omega\epsilon/2$.
+The condition that a given closed ball lies in the open section
+is open in the height variable. Select representatives using the
+average of this measurable bound on each fine subinterval. Since
+all cuts cost zero and $\int_I M_{\rm in}\,dx\ge\omega |I|M_I$,
+summation and form density prove \eqref{fr:shortcount} with
+$\kappa=\omega\epsilon/2$.
+\end{proof}
+
+\section{Fractional powers of the frequency}\label{fr:fractional}
+
+Write $(\partial U)_s$ for the open $s$-neighborhood of the boundary.
+We now assume that the whole stack is
+given by the interiors of continuously varying convex bodies.
+The lower bound on the boundary volume below forces sufficiently
+many short excursions to determine the order of the deficit.
+
+\begin{theorem}\label{fr:main}
+Let $d=m+1\ge2$, $0<\alpha<1$ and let $K_x$, $0\le x\le1$, be compact convex
+subsets of $\mathbb R^m$ with nonempty interiors, satisfying
+$d_H(K_x,K_{x'})\le C|x-x'|^\alpha$ in Hausdorff distance. Set
+\[
+       U=\{(x,y):0<x<1,\ y\in\operatorname{int}K_x\}.
+\]
+Assume $|(\partial U)_s|\ge c_0s^\alpha$ for some $c_0>0$ and all
+sufficiently small $s>0$. Then for all sufficiently large $k$,
+\begin{equation}\label{fr:matching}
+        c k^{d-\alpha}\le L_{0,d}|U|k^d-N_U(k^2)
+                                   \le C' k^{d-\alpha}.
+\end{equation}
+More generally, for all $L\ge1$ and $k$ sufficiently large
+independently of $L$,
+\begin{equation}\label{fr:stretched}
+      L_{0,d}|U_L|k^d-N_{U_L}(k^2)
+              \ge c' L k^{d-1}(1+k^{1-\alpha}L^{-\alpha}).
+\end{equation}
+Here $U_L$ denotes the stretch in Section~\ref{fr:stacks}.
+The positive constants may depend on the fixed family. In dimension
+three strict Dirichlet P\'olya holds on $U_L$ at all positive
+frequencies for every sufficiently large $L$.
+\end{theorem}
+
+\begin{proof}
+\emph{Changes on a grid.}
+All bodies lie in a common ball and have inradii bounded below by
+a positive constant. Indeed Hausdorff convergence gives uniform
+convergence of support functions, so a slightly smaller inball
+persists at nearby heights. This also proves openness of $U$ and
+identifies its lateral boundary at each interior height with
+$\partial K_x$.
+
+For each sufficiently short closed interval $I$ put
+\[
+ D_I=\bigcup_{x\in I} K_x,\qquad A_I=\bigcap_{x\in I}K_x,\qquad
+                         a_I=|D_I|-|A_I| .
+\]
+The union is compact. All the bodies on $I$ contain a common
+ball of fixed radius $r>0$ with center $p$ depending on $I$.
+Their radial functions about $p$ vary by at most
+$C_1|x-x'|^\alpha$ uniformly in direction, since either body lies
+in the dilation of the other about $p$ by $1+d_H(K_x,K_{x'})/r$.
+The radial functions of $D_I,A_I$ are their maximum and minimum.
+By polar integration $a_I\le C_2|I|^\alpha$. When $m=1$ there are
+just two directions and the two radii add to the length.
+
+For the uniform grid of closed intervals of length $s=1/N$,
+\begin{equation}\label{fr:tube}
+               |(\partial U)_s|\le C_3s+3s\sum_I a_I .
+\end{equation}
+The two ends contribute $O(s)$. The part of the lateral boundary
+over $I$, thickened by $s$, is contained over the enlarged interval
+of length $3s$ in the outer parallel set of $D_I$ with the inner
+parallel set of $A_I$ removed. These parallel sets use distance $s$.
+The former is contained in $p+(1+s/r)(D_I-p)$ by applying the
+inclusion to each member. The latter contains
+$p+(1-s/r)(A_I-p)$ up to a null set. Thus the transverse volume
+is at most $a_I+O(s)$, proving \eqref{fr:tube}. In particular
+$|(\partial U)_s|=O(s^\alpha)$, also for general $s$ by monotonicity.
+
+By hypothesis and \eqref{fr:tube},
+$\sum_I a_I\ge c_2s^{\alpha-1}$ for small $s$. Divide each $I$
+into $j$ equal pieces and sample the sections at their endpoints.
+The volume of the sampled union minus the sampled intersection is
+at least $a_I-C_4(s/j)^\alpha$, by the radial estimate applied to
+the maxima and minima. This difference is covered by the symmetric
+differences between consecutive samples. Choose $j$ fixed and large
+enough that $C_4 j^{-\alpha}<c_2/2$. Summing gives
+\begin{equation}\label{fr:changes}
+       \sum_{\text{consecutive samples }u,v}|K_u\triangle K_v|
+                                  \ge c_3s^{\alpha-1}.
+\end{equation}
+
+\smallskip
+\noindent\emph{Finding the excursions.}
+Use coarser cells of length $h=1/n$ and apply \eqref{fr:changes}
+with $s=h/b$ for a large fixed integer $b$. In each coarse cell
+$I$ consider the sequence of $bj+1$ indicators of membership of
+$y$ in the sampled sections. The number of changes is zero outside
+$D_I\setminus A_I$. More than two changes imply that some three
+ordered samples have values $0,1,0$. Let $B_I$ be the set of $y$
+admitting such a triple. By integration the left side of
+\eqref{fr:changes} is at most
+\[
+                   2\sum_I a_I+bj\sum_I |B_I| .
+\]
+Since $\sum_I a_I\le C_2h^{\alpha-1}$, choose $b$ with
+$c_3 b^{1-\alpha}>4C_2$. Then $\sum_I |B_I|\ge c_4h^{\alpha-1}$.
+Each $|B_I|\le C_2 h^\alpha$, so at least $c_5/h$ cells have
+$|B_I|\ge c_4h^\alpha/2$. There are only a fixed finite number of
+triples per cell. Hence in each of these cells we can choose
+$u<v<w$ with
+\begin{equation}\label{fr:triple}
+             |K_v\setminus(K_u\cup K_w)|\ge c_6 h^\alpha .
+\end{equation}
+Remove the transverse layers of width $\zeta h^\alpha$ about the
+three boundaries. For sufficiently small fixed $\zeta>0$ at least
+half the volume bound remains, by inner and outer dilation.
+About every remaining point the closed ball of radius
+$\zeta h^\alpha/3$ misses the sections at $u,w$ and is contained
+in the open sections for $|x-v|\le\omega h$. Indeed use support
+functions and take $0<\omega<1/(2bj)$ with
+$C\omega^\alpha<\zeta/3$. The latter heights lie between $u$ and $w$.
+
+\smallskip
+\noindent\emph{The lower bound on the deficit.}
+Take $R,\delta,\kappa$ from Proposition~\ref{fr:short} with this
+$\omega$. Choose $n=\lceil kL/\delta\rceil$, $h=1/n$ and put
+$q=k h^\alpha$, comparable to $k^{1-\alpha}L^{-\alpha}$.
+At energy one on $kU_L$ the selected intervals $(u,w)$ have
+lengths after scaling between $\delta/(2bj)$ and $\delta$ for
+large $k$. Suppose first $q>Q$ for a fixed $Q>1$ large enough
+that $\zeta Q/3>R$. In each selected cell take a maximal
+$3R$-separated family of centers in the scaled remaining set of
+\eqref{fr:triple}. By covering, its cardinal is at least
+$c_R k^m h^\alpha$. The hypotheses on the balls in
+Proposition~\ref{fr:short} hold, and the sum of scaled lengths
+times cardinalities is at least $c L k^m q$. The error term in
+\eqref{fr:shortcount} is $o(Lk^m)$ by \eqref{fr:listbound} with
+empty list, using $e(x)=e_k(x/(kL))$ in scaled coordinates.
+
+For $q\le Q$ instead divide the scaled axis into full intervals
+of length $l$ with $p_*l/2>4$ and one possible remainder.
+Throughout each full interval the Hausdorff distance of the scaled
+sections, taking closures, from the middle section is at most
+$D_0=C(2l/\delta)^\alpha Q$. The inner parallel body of that middle
+section at distance $D_0+2$ has inradius at least a fixed multiple
+of $k$ for large $k$. A maximal three-separated family on its
+boundary has at least $c k^{m-1}$ points. Indeed its total surface
+area is bounded below by that of the inball, and its area in each
+ball of radius three is bounded above by a dimensional constant,
+by intersecting with a slightly larger ball and using surface
+monotonicity. For $m=1$ take the two endpoints. By the
+support-function description of interior distance, the centers
+have distance $D_0+2$ from the middle wall and lie inside every
+section on the interval at distance between $2$ and $2D_0+2$
+from its boundary. Use \eqref{fr:listbound} with
+$w=\max(5,2D_0+3)$ and no bad points, and the empty list on the
+remainder. As in Theorem~\ref{fr:patch}, each center saves
+$\epsilon(p_*l/2-2)$ after the changes at the ends, apart from
+the integrated $o(Lk^m)$ error. This yields a saving at least
+$c L k^m$, sufficient for $q\le Q$.
+
+Both estimates are uniform in $L\ge1$. Decrease the constant to
+apply across both regimes, then approach the frequency from above
+to get \eqref{fr:stretched} for the closed count.
+Proposition~\ref{fr:limit} supplies the remaining bounded frequencies
+after stretching in dimension three.
+
+\smallskip
+\noindent\emph{The upper bound on the deficit.}
+For the fixed set $U$ start with a cube containing its closure and
+successively bisect each side. Retain cubes whose closures lie in
+$U$, ignore cubes disjoint from $U$, and subdivide the rest down
+to side comparable to $1/k$. Up to null sets the uncovered volume
+is $O(k^{-\alpha})$ by the tube bound. At each retained side $s$
+the parent meets the boundary, so there are $O(s^{\alpha-d})$
+retained cubes of this side. The count on each Dirichlet cube is
+at least
+\[
+           L_{0,d}(ks)^d-O_d((ks)^{d-1}).
+\]
+Indeed the preceding unit cells of the counted positive lattice
+points cover the positive orthant ball of radius
+$(ks/\pi-\sqrt d)_+$ up to null sets. Dirichlet bracketing bounds
+the total deficit above by
+\[
+           O(k^{d-\alpha})+
+           O\left(k^{d-1}\sum_{s\gtrsim1/k}s^{\alpha-1}\right)
+                =O(k^{d-\alpha}),
+\]
+where the sum is over the dyadic sides. This completes
+\eqref{fr:matching}.
+\end{proof}
+
+\paragraph{Example.}
+Let $G$ be any compact convex body in $\mathbb R^m$ containing
+zero in its interior. Take $K_x=u(x)G$ with
+\[
+      u(x)=2+\sum_{n\ge1}4^{-n/2}
+                    \operatorname{dist}(4^n x,\mathbb Z).
+\]
+Splitting at the reciprocal scale of an increment gives the
+$1/2$-H\"older bound by two geometric series. In any interval of
+small length $h$, take the largest $s=4^{-n}\le h/2$. There is a
+full grid cell of length $s$ in the closure of the interval. At its midpoint and
+endpoints all finer terms vanish, and every coarser term is affine
+on the cell since the base is even. Thus the midpoint exceeds the
+mean of the endpoint values by $\sqrt{s}/2$, with $s>h/8$.
+The oscillation on each interval is at least $c\sqrt h$.
+
+On every grid cell of length $h=1/N$, the shell between the minimum
+and maximum dilates has volume at least $c_G\sqrt h$. Every point
+of the shell occurs on some sectional boundary in the cell by
+continuity on each ray. Its product with the axial cell therefore
+lies in the $h$-neighborhood of $\partial U$ up to null sets.
+Summing and using monotonicity gives the required lower bound at
+all small scales. Theorem~\ref{fr:main} gives a deficit of order
+$k^{d-1/2}$ for this example.
+
+\section{Two translations and arbitrary section motion}\label{fr:translations}
+
+Fix an axial unit vector $e$. For a bounded open set $U$ and $a,b,h,r>0$ define
+\begin{align*}
+ Z_U(r)&=\int_{\mathbb R}
+      |\{y:\operatorname{dist}(y,\partial U_x)<r\}|\,dx ,\\
+ D_U(a,b)&=|U\setminus((U+ae)\cup(U-be))|
+         =\int_{\mathbb R}|U_x\setminus(U_{x-a}\cup U_{x+b})|\,dx ,\\
+ P_U(h)&=\sup_{a,b>0,\ a+b\le h}D_U(a,b),\qquad
+ V_U(h)=\sup_{0<t\le h}|U\triangle(U+te)|.
+\end{align*}
+Here the tube is taken in the transverse plane. Membership means
+that the open $r$-ball meets both the section and its complement.
+The first condition is open in height and center. The second is
+a countable union of closed conditions, using closed balls of
+rational radii less than $r$. In particular the integrand is
+measurable. We have $P_U(h)\le V_U(h)$. These quantities are not the perimeter $P(\cdot)$
+and the deficit $\mathcal D_U(k)$.
+
+\begin{theorem}\label{fr:twoshift}
+For each $d=m+1\ge2$ and $D_0>0$ there are $c,C>0$ depending only
+on $d,D_0$ such that for every nonempty bounded open $U$ in
+$\mathbb R^d$, every axial direction and every $k>0$,
+\begin{equation}\label{fr:twobound}
+ L_{0,d}|U|k^d-N_U(k^2)
+          \ge k^d\big(cP_U(D_0/k)-C Z_U(1/k)\big).
+\end{equation}
+\end{theorem}
+
+We allow each transverse ball its own intervals of activation.
+The maximum allowed length of each interval in scaled coordinates
+can be any fixed positive number. We accomplish this by concentrating the
+compact tests in frequency near a point where the hemisphere
+multiplier has small positive value.
+
+\begin{proof}
+Work at frequency one on a bounded open set $V$. We will use
+\begin{equation}\label{fr:tubetail}
+          \int_0^\infty d_T(s)\,ds\le C_m|Z(S)|
+\end{equation}
+on every section $S=V_x$, where $Z(S)$ is the transverse unit tube.
+Indeed $d_T(s)=0$ for $s\ge1$. Use \eqref{ph:leak} near zero and
+monotonicity. Even if the boundary has positive volume, the exterior
+estimate still holds. In the proof of \cite[Lemma~5.1]{Phase}
+restrict the output to the entire complement, including the
+boundary, as in \eqref{ph:form}. The heat approximation on the
+layer applies to this part as well, being a restriction of the free
+output. The cutoff for the complementary part vanishes in a
+neighborhood of the closure, so the exterior resolvent argument
+is unchanged. The same layer volume bound follows by covering.
+In particular for every fixed $R'\ge1$,
+$Z_V(R')\le C_{m,R'} Z_V(1)$.
+
+\smallskip
+\noindent\emph{Oscillatory tests.}
+Use the notation of Proposition~\ref{fr:short}, with
+$\mathcal T=f(|D|^2)$ as there. Put $D_1=2D_0$. Fix
+$0<\epsilon<1/8$ and choose $\beta>0$ small enough that
+$\gamma=\beta D_1^2/\pi^2\le\epsilon/100$. Fix a small $q>0$,
+then $0<\lambda_0<q/4$, to be specified below.
+We can take translates of a compact function
+$\varphi=(1+\Delta)\eta$ of unit norm, supported on disjoint balls
+of sufficiently large fixed radius $R$, so that for
+$\Phi b=\sum_i b_i\varphi_i$,
+\begin{equation}\label{fr:osc}
+ \|(\mathcal T-q)\Phi\|\le\lambda_0,\qquad
+ \|\Phi^*(\mathcal T-q)J^*u\|\le\lambda_0\|g\|.
+\end{equation}
+Here $g=W(|D|^2)^{1/2}J^*u$ as before. To see this put $p^2=1-q^2$
+with $0<p<1$. Start with a real smooth unit bump compactly supported
+in the unit ball. Dilate it unitarily by $R$, multiply by
+$\cos(p y_1)$ and normalize the resulting $\eta$ so that
+$\|(1+\Delta)\eta\|=1$. Before normalization the modulated norm
+tends to $1/\sqrt2$ by oscillatory integration, and applying
+$-\Delta-p^2$ gives norm $O(1/R)$ by differentiation. Thus the
+normalization factor is bounded for fixed $q$.
+For all $r\ge0$,
+\[
+ |f(r)-q|\,|1-r|\big(1+W(r)^{-1/2}\big)
+                      \le C_q|r-p^2|,
+\]
+taking the continuous extension on the left at one. This follows
+by smoothness near $p^2$, vanishing at one and the linear growth at
+infinity. Apply Plancherel using
+$\|(-\Delta-p^2)\sum_i b_i\eta_i\|\le C_q R^{-1}\|b\|$ by disjoint
+supports. This gives both estimates in \eqref{fr:osc}, the second
+by duality, with $R$ large independently of the list.
+
+\smallskip
+\noindent\emph{Speed on an active list.}
+Keep the projection $P=\Phi\Phi^*$, its compression $P_S$, and
+the metric $B$ of \eqref{fr:metric}. Use $K=I-\gamma P_S$ and
+$L'_S=L_S-\beta P_S$, $L_S=1+\Delta_S^D$. The same kinetic
+argument applies on intervals of length at most $D_1$ because
+$\beta\int\|a\|^2\le\gamma\int\|a'\|^2$ for the coefficient
+$a=\Phi^*J^*u$ with zero endpoints. We sharpen the trace
+term of \eqref{fr:modspeed}, obtaining a speed at most
+\begin{equation}\label{fr:oscspeed}
+ \operatorname{Tr} B+2\gamma\operatorname{Tr}(P_S B)
+                +\int_0^\infty n_+(L'_S-B^2-sB)\,ds .
+\end{equation}
+Indeed $K_X^{-1}\le I+2\gamma(P_S)_X$ on the finite enlargement.
+Include in $X$ approximants in $H^1_0(S)$ to the finitely many
+$J\varphi_i$, tending to them in $L^2(S)$ by density as the
+enlargement increases.
+This costs at most $M$ dimensions for the fixed list and preserves
+the regularization estimates. It gives
+$\operatorname{Tr}((P_S)_X B_X)\to\operatorname{Tr}(P_S B)$ by
+the finite sum formula. The index and trace space arguments in
+Proposition~\ref{fr:short} are unchanged.
+
+Call a ball full if its closure is inside $S$, and denote the
+number of full balls by $M_f$. Let $M_p=M-M_f$.
+For a full ball the trace change in $B-T$ is
+$-(2\epsilon-\epsilon^2)\langle\varphi_i,\mathcal T\varphi_i\rangle
+\le-\epsilon q$, by \eqref{fr:osc}. Its contribution to
+$\operatorname{Tr}(P_S B)$ is at most $2q$. Indeed the zero extension
+of $J\varphi_i$ then equals $\varphi_i$. In computing the quadratic
+term in the trace change, $\Phi^*J^*J\Phi$ is diagonal by
+disjointness, so these contributions add. For the remaining balls
+both traces cost at most a constant per ball. Hence
+\[
+ \operatorname{Tr} B+2\gamma\operatorname{Tr}(P_S B)
+       \le b_m|S|-(\epsilon-4\gamma)q M_f+C M_p .
+\]
+
+Write $d'(s)=n_+(L'_S-B^2-sB)$. Since
+$\|\mathcal T\Phi\|\le 2q$, expansion using \eqref{fr:osc} gives
+\[
+ \|(B-T)u\|\le\epsilon(5q\|a\|+\lambda_0\|g\|),\qquad
+ B[u]\ge\tfrac34 T[u]-6\epsilon^2q\|a\|^2 .
+\]
+The second estimate uses $\|\mathcal T^{1/2}\Phi\|^2\le2q$.
+Using $\|Tu\|\le\|g\|$ and Cauchy's inequality gives
+\begin{align*}
+ (L'_S-B^2)[u]&\le (L_S-T^2)[u]-\tfrac\beta2\|a\|^2+\Lambda\|g\|^2,\\
+ \Lambda&=50\epsilon^2 q^2/\beta+2\epsilon\lambda_0 .
+\end{align*}
+Choose $q$ sufficiently small at fixed $\epsilon,\beta$, then
+$\lambda_0$ small at fixed $q$, so that
+$12\epsilon^2q\le\beta/2$ and $56\Lambda\le\epsilon q/4$.
+It follows that $d'(s)=0$ at $s\ge2$, by $L_S\le T$.
+On positive directions $\|g\|^2\le2T[u]$ as before. Subtracting
+$sB$ gives $d'(s)\le d_T(s/2)$ on $8\Lambda\le s\le2$.
+Below $8\Lambda$ use $d'(s)\le d_T(s)+7M$ by rank.
+The integral in \eqref{fr:oscspeed} is at most
+$3\int_0^\infty d_T(s)\,ds+56\Lambda M$. By \eqref{fr:tubetail}
+we obtain the speed bound
+\begin{equation}\label{fr:fullballs}
+                 b_m |S|-\tfrac12\epsilon q M_f+C M_p+C_m|Z(S)| .
+\end{equation}
+
+\smallskip
+\noindent\emph{Activation and summation.}
+Place balls of radius $R$ at the points of a transverse grid
+of side $3R$. For each ball the heights where it meets $V_x$
+form an open subset of the line. Select its component intervals
+of length at most $D_1$, initially taking any finite subfamily
+over the balls. Activate each test on its own selected intervals.
+At either endpoint the ball misses the actual section. Sum the
+axial Poincar\'e estimates separately for each coefficient over
+its intervals. At a cut, the projections on either side act
+identically on the zero extensions of the trial traces, since
+every switched test annihilates these traces. Thus by
+\eqref{fr:metric} the two compressions agree, also for overlapping
+activations of different balls.
+
+At a given height every active ball that is not full has a sectional
+boundary point in its closure. By disjointness the number of such
+balls is bounded by $C_{m,R}|Z(V_x)|$, using the tube of radius
+$3R$ first. Subdivide at the activation endpoints and for the
+compact trial supports as before. Selecting representative sections
+using \eqref{fr:fullballs}, applying \eqref{ph:count} with the
+modified speed and passing by density gives
+\[
+       \pi N_V^{<}(1)\le b_m|V|-\tfrac12\epsilon q
+                           \int M_f(x)\,dx+C_{m,R} Z_V(1).
+\]
+Exhaust the countable list by finite families and use monotone
+convergence. The error is independent of the subfamily.
+
+Fix $a,b>0$ with $a+b\le D_1$. From
+$V_x\setminus(V_{x-a}\cup V_{x+b})$ discard the three transverse
+boundary tubes of radius $R'=4(1+\sqrt m)R$ at the indicated
+heights. For every remaining point the ball at the nearest grid
+point has closure in $V_x$ and misses both other sections.
+Its component at $x$ has length at most $a+b$, so it contributes
+to $M_f(x)$. Using the volume of each grid cell gives
+\[
+        D_V(a,b)\le (3R)^m\int M_f(x)\,dx+3 Z_V(R').
+\]
+Apply the tube comparison and take $V=k'U$ with $k<k'<2k$.
+For $a+b\le D_0/k$ the shifts $k'a,k'b$ are admissible and
+$Z_V(1)=(k')^d Z_U(1/k')\le (k')^d Z_U(1/k)$.
+Let $k'$ decrease to $k$ and take the supremum over shifts.
+This proves \eqref{fr:twobound}.
+\end{proof}
+
+\subsection{A criterion using only translated volumes}
+
+Return to the fixed nonempty open stack
+$U\subset(0,1)\times B_{R_0}^m$ of Section~\ref{fr:stacks}, with
+almost every section convex or empty. Use its axial direction $e$. No pointwise continuity
+in the axial variable is assumed.
+
+\begin{theorem}\label{fr:volume}
+Suppose that for some fixed $A,B>0$ and all sufficiently small $h>0$,
+\begin{equation}\label{fr:volumehyp}
+                       V_U(h)\le A\big(h+P_U(Bh)\big).
+\end{equation}
+Then there are constants $c,K>0$ such that
+\begin{equation}\label{fr:volumecount}
+ L_{0,d}|U_L|k^d-N_{U_L}(k^2)
+       \ge c L k^{d-1}\big(1+kV_U(1/(kL))\big)
+                \qquad(L\ge1,\ k\ge K).
+\end{equation}
+In particular $V_U(h)\le C_0h^\alpha$ and $P_U(h)\ge c_0h^\alpha$
+for all small $h$, with $C_0,c_0>0$ and $0<\alpha<1$, imply the bound
+\eqref{fr:stretched}. For $d=3$ the hypothesis
+\eqref{fr:volumehyp} gives strict Dirichlet P\'olya on $U_L$ at all positive
+frequencies for every sufficiently large $L$.
+\end{theorem}
+
+\begin{proof}
+Put $h=1/(kL)$ and $q=kV_U(h)$. Convex enclosure in $B_{R_0}^m$
+gives $Z_U(r)\le C_{m,R_0}r$ for $0<r<1$ by inner and outer
+coarea and surface monotonicity, or by counting endpoints on
+the line. Now $P_{U_L}(t)=L P_U(t/L)$ and $Z_{U_L}(r)=L Z_U(r)$.
+Apply Theorem~\ref{fr:twoshift} with $D_0=B$. Since
+$kP_U(Bh)\ge q/A-1/L$, this proves a lower bound of
+$L k^{d-1}(c_1 q-C_1)$, sufficient for $q>Q$ with $Q$ fixed
+and sufficiently large.
+
+\smallskip
+\noindent\emph{A refined cost for bad centers.}
+In \eqref{fr:listbound} one can replace $7M_b$ by
+$37\epsilon M_b$ with the numerical factor independent of the
+collar width $w$. To see this, use $36\tau\le p_*/2$ for the
+good sublist and choose $\epsilon<1/8$ as in
+Section~\ref{se:ingredients}. Denote its metric by $B_g$ and
+write $B_{\rm all}=B_g-\epsilon F_b$ for the full list.
+We have $0\le F_b\le T\le 2B_g$ and $B_g,F_b\le I$. Hence
+\[
+       B_{\rm all}^2\ge B_g^2-3\epsilon B_g,\qquad
+       B_{\rm all}\ge(1-2\epsilon)B_g .
+\]
+Indeed the form cross term before multiplication by $\epsilon$
+is bounded by $2\|B_gu\|\|F_bu\|\le 2\sqrt2 B_g[u]$.
+Thus $d_{B_{\rm all}}(s)\le d_{B_g}(s/2)$ for $s\ge12\epsilon$.
+Below this threshold use $d_{B_{\rm all}}(s)\le d_{B_g}(s)+3M_b$.
+The integral is at most $3\int_0^\infty d_{B_g}(s)\,ds+
+36\epsilon M_b$. For original sections with a common inradius
+lower bound the good-list integral is at most
+$12\tau\epsilon(M-M_b)+o(k^{m-1})$ by the proof of
+\cite[Lemma~9.5]{Phase}, with the increased collar width as in
+Section~\ref{fr:lists}. Subtracting the trace gain of the good
+centers proves the asserted refinement there. This is all that
+is needed below. On the smaller sections the rough estimate
+absorbs the good count as before.
+
+\smallskip
+\noindent\emph{Bounded $q$.}
+Choose an interval $I_*$ and a ball of positive radius whose
+product lies in $U$. Use full cells $I$ of original length
+$t=l/(kL)$ inside $I_*$ with $p_*l/2>4$, using the empty list
+elsewhere. Choose a representative $x_I$ in each cell with
+convex section and with
+\begin{align*}
+ \sum_I\int_I |S_x\triangle S_{x_I}|\,dx
+ &\le t^{-1}\sum_I\int_{I\times I}|S_x\triangle S_z|\,dx\,dz\\
+ &\le 2 V_U(t)\le 2\lceil l\rceil V_U(h).
+\end{align*}
+For the first step average over $x_I$, for the second integrate
+shifts over $(-t,t)$, and for the last use subadditivity of
+translation differences.
+
+Let $w\ge12$ be large and fixed. On the boundary of the inner
+parallel body of $k S_{x_I}$ at distance $w/2$ take a maximal
+$3w$-separated family of centers. For all sufficiently large $k$
+each cell gives at least $c_2(k/w)^{m-1}$ centers by the inball
+and the local surface upper bound on balls of radius $3w$ as in
+Theorem~\ref{fr:main}, using both endpoints on the line.
+Here $c_2$ is independent of $w$.
+At an admissible height $x\in I$ each bad center requires at least
+$c_m w^m$ of symmetric difference between $k S_x$ and $k S_{x_I}$
+in its $w$-ball. Indeed the latter section contains the concentric
+ball of radius $w/2$. If the unit ball fails to lie in $k S_x$,
+a separating plane at distance at most one from the center cuts
+a fixed fraction from this smaller ball. If the center lies deeper
+than $w$ in $k S_x$, the ball of radius $w$ contains a cap beyond
+a supporting plane of $k S_{x_I}$ at distance $w/2$.
+The comparison balls are disjoint. Thus the bad count is bounded
+by the measurable quantity $C_m(k/w)^m|S_x\triangle S_{x_I}|$.
+
+After scaling, the integral of this bound is at most
+$C kL(k/w)^m V_U(h)$, whereas the integral of the total count of
+centers is at least $c_3 kL(k/w)^{m-1}$. Their ratio is bounded by
+$C_4 Q/w$ independently of $w$. Choose $w$ so that $37$ times this
+ratio is below $p_*/8$, and only then fix $\epsilon$. The two
+changes per activation cost at most $2\epsilon/l<p_*\epsilon/4$
+per unit duration. Use the refined estimate with the measurable
+bound for bad centers on the cells and the empty-list error
+elsewhere. Summing exactly as in Theorem~\ref{fr:patch} gives a
+saving of at least $c_5 L k^m$ for large $k$, sufficient for
+$q\le Q$. The passage to the closed count follows by continuity of
+$V_U$ from continuity of translations in $L^1$. The assertion for
+$d=3$ now follows from Proposition~\ref{fr:limit}.
+\end{proof}
+
+For the hypotheses of Theorem~\ref{fr:main} the translation upper
+bound of order $h^\alpha$ follows from the Hausdorff estimate and
+the uniform radii. The matching lower bound for $P_U(h)$ follows
+also from \eqref{fr:triple}. In a positive fraction of the cells
+one may take the same triple of relative sample indices, since
+there are only finitely many choices. After the trimming there,
+the middle time can vary over an interval of length at least
+$c h$ with both other times shifted equally. Indeed the three
+distances to the walls exceed $\zeta h^\alpha$ before the shifts,
+so a sufficiently small multiple of $h$ preserves all memberships
+and nonmemberships by the support-function estimate. Keep the
+middle time inside its cell. If an outer time goes beyond an
+endpoint of the full stack, the corresponding section is empty. Summing gives $P_U(h)\ge c' h^\alpha$
+for reciprocal integers and hence for all small $h$ by monotonicity.
+The translated-volume criterion also permits discontinuities,
+for instance after concatenating this stack with a fixed convex
+cylinder. The additional contribution to $V_U(h)$ is $O(h)$ and
+the triples away from the join still give the lower bound.
+
+\section{Changing the slicing direction}\label{rs:section}
+
+\begin{theorem}\label{rs:main}
+Let $d\ge2$ and let $U\subset(0,1)\times B_{R_0}^{d-1}$ be
+nonempty and open with convex or empty sections at almost
+every height. There are $c,K>0$ such that
+\begin{equation}\label{rs:mainineq}
+ L_{0,d}|U_L| k^d-N_{U_L}(k^2)
+          \ge c L k^{d-1}\big(1+kV_U(1/(kL))\big)
+               \qquad (k\ge K,\ L\ge1).
+\end{equation}
+In dimension three, strict Dirichlet P\'olya holds on $U_L$ at
+every positive frequency for every sufficiently large longitudinal
+stretch.
+\end{theorem}
+
+Here $U_L$ is the stretch of Section~\ref{fr:stacks} and $V_U$ is defined in
+Section~\ref{fr:translations}, both in the direction of $x$. The theorem contains the count bounds
+\eqref{fr:patchcount} and \eqref{fr:volumecount} without the additional hypotheses of
+Theorems~\ref{fr:patch} and~\ref{fr:volume}. Its proof uses
+parts of the arguments given there, but not these hypotheses. To account for rapid motion even
+when there are few short excursions, we count in a different
+direction. One transverse cut into slabs leaves a half-order
+Riesz mean. Applying the comparison again inside this mean,
+along a second transverse coordinate when available, leads
+to the first-order Riesz mean.
+
+\subsection{Rows of intervals}
+
+In this subsection $m$ denotes the dimension of the row set. For
+$m\ge2$ take coordinates $(x,z)$ with $x\in\mathbb R$,
+$z\in\mathbb R^{m-1}$. Partition the $z$-space by grid cubes
+$Q_j$ of side $H\ge10$. For bounded open sets $A_j\subset\mathbb R$,
+all but finitely many empty, let $S$ consist of the rows
+$A_j\times Q_j^\circ$ with their common joins. On every grid
+face, of any codimension, require that $x$ belong to all $A_j$
+for the incident cubes. This defines an open set. Call component
+intervals of the $A_j$ of length at least one long, and the rest
+short. Let $n$ count the long intervals and $v_S$ be the total
+volume of the short boxes. Write
+\[
+ X_S=H^{m-1}n,\qquad
+ W_S=H^{m-2}\sum_{j\sim j'}|A_j\triangle A_{j'}|,\qquad
+ p_S=X_S+v_S+W_S ,
+\]
+where each pair sharing a face of codimension one is taken once,
+including empty neighbors. In dimension $m=1$ use one bounded
+open set on the line, $X_S=n$, $W_S=0$ and $v_S$ the sum of
+the short lengths.
+
+Form the open core $K$ from the long intervals with their common
+joins. Then $|S\setminus K|=v_S$ and \eqref{kr:core} holds with
+$p=C_m p_S$. Indeed in dimension one count the endpoints.
+Otherwise the ends normal to $x$ have total area at most $2X_S$,
+including slits. Across a neighboring pair the exposed area is
+$H^{m-2}$ times the length of the symmetric difference of the
+long parts, up to the ends. The total is at most
+$W_S+2(m-1)v_S/H$ by the triangle inequality. There are $O_m(n)$
+such face pieces by merging the endpoint lists of each neighboring
+pair. Thickening by one costs at most a dimensional factor on
+their areas plus $O_m(H^{m-2})$ per piece. Their closures and
+the ends cover the whole boundary. In fact at a grid corner
+with different memberships among incident cubes there is a
+neighboring pair with different memberships, and interval
+endpoints are already included. This proves the assertion
+even with infinitely many short intervals.
+
+\begin{lemma}\label{rs:gap}
+There is a dimensional $c_m>0$ such that every such $S$ satisfies
+\begin{equation}\label{rs:trace}
+                 R_1(S,1)\le L_{1,m}|S|-c_m X_S .
+\end{equation}
+For $m=1$ we also have
+$R_{1/2}(S,1)\le L_{1/2,1}|S|-\tfrac12 c_1 X_S$.
+\end{lemma}
+\begin{proof}
+Let $Q$ project onto the Dirichlet modes $u_j$ below one,
+taken orthonormal, and let $\rho=\sum_j|u_j|^2$ over these modes.
+Let $G$ be the Fourier projection to $|\xi|\le1/2$ on
+$\mathbb R^m$ and $J$ restriction to $S$. Then
+\[
+           L_{1,m}|S|-R_1(S,1)\ge\tfrac34\|(I-Q)JG\|_{\rm HS}^2 .
+\]
+Indeed by the plane-wave argument of Berezin \cite{Berezin} and Plancherel the deficit is the integral on $|\xi|<1$
+of $(1-|\xi|^2)\|(I-Q)e^{i\xi\cdot y}\|_{L^2(S)}^2/(2\pi)^m$
+plus the nonnegative excess kinetic energy outside that ball.
+For a measurable $B\subset S$ we have
+\[
+ \|\mathbf1_B JG\|_{\rm HS}^2=c_0|B|,\qquad
+ \|\mathbf1_B QJG\|_{\rm HS}^2\le\int_B\rho,\qquad
+ c_0=(2\pi)^{-m}|B_{1/2}^m|.
+\]
+The first equality follows from the convolution kernel and
+the second bound from the contraction $JG$. Also $\rho\le C_m$
+by free heat domination at time one.
+
+For each long interval $(a,b)$ take the strip $a<x<a+\eta$
+in its row, $0<\eta<1/4$. Their union $B$ has volume $\eta X_S$.
+On almost every horizontal line the zero extension of each mode
+vanishes at the left endpoint in its continuous representative
+by compact approximation. Thus
+\[
+       \int_B\rho\le\eta^2\sum_j\int_B|\nabla u_j|^2
+                                         \le C_m\eta^2 X_S .
+\]
+For the last step test the mode equations with the modes times
+the square of a Lipschitz cutoff equal to one on $B$, zero at
+distance one, with gradient bounded by one. The sum of the
+gradient integrals is bounded by a dimensional constant times
+the integral of $\rho$ on the enlarged strips, of volume at most
+$C_m X_S$. Taking $\eta$ sufficiently small and using the
+triangle inequality gives \eqref{rs:trace}.
+On the line the counting deficit is nonnegative by the interval
+formula summed over components. Integrating it against
+$\tfrac12(1-E)^{-1/2}\ge1/2$ on $(0,1)$ gives the last claim.
+\end{proof}
+
+\subsection{Two comparisons and an energy integral}
+
+\begin{proof}[Proof of Theorem~\ref{rs:main}]
+At frequency one on $F=kU_L$, write $P=L k^{d-1}$ and
+$k\ge1$. Use the grid above in the original transverse space,
+with $m=d$ for the full row set $S$. Let $A_j$ be the open
+set of axial coordinates $x$ of $F$, in the original slicing direction, at which $F_x$ meets
+$Q_j^\circ$. In particular $F\subset S$ by openness even on
+the grid faces. Put $X=X_S$, $Y=v_S$ and $W_0=W_S$. For
+$k\ge H$ we have
+\begin{equation}\label{rs:grid}
+       0\le |S|-|F|\le C H P,\qquad W_0\le C P
+\end{equation}
+with $C$ depending only on $d,R_0$. In fact at almost every
+height the marked cubes lie within $\sqrt d H$ of the convex
+section. Their excess volume at that height is at most
+$C H k^{d-2}$ by outer coarea and surface monotonicity inside
+a ball of radius $C k$. In each transverse coordinate the
+marked cubes in any column are consecutive or absent, by
+convexity. The number of possible columns is at most
+$C(k/H)^{d-2}$ and each contributes at most two faces.
+Integrate over length $kL$. On the line the parallel volume
+estimates simply count endpoints.
+
+Slice along the first transverse coordinate into intervals of
+length $H$ with comparison row sets $S_i$ formed by fixing the
+first grid index. For $d\ge3$ slice each $S_i$ along the second
+transverse coordinate, with row sets $S_{ij}$ obtained by fixing
+the first two indices. Use empty cells as needed. At each step
+compact trial supports over the closed interval project inside
+the comparison section with positive margin. Indeed every
+incident grid cell is present in a neighborhood of a trial
+point, by openness of $F$ in the first step and the common
+joins of $S_i$ in the second. The definitions give
+\[
+ \begin{aligned}
+ H\sum_i X_{S_i}=H^2\sum_{i,j}X_{S_{ij}}&=X,\\
+ H\sum_i v_{S_i}=H^2\sum_{i,j}v_{S_{ij}}&=Y,\\
+ H\sum_i W_{S_i}\le W_0,\qquad H^2\sum_{i,j}W_{S_{ij}}&\le W_0 ,
+ \end{aligned}
+\]
+omitting the second step when $d=2$. The corresponding volume
+sums equal $|S|$ with the same factors $H,H^2$.
+
+Apply Proposition~\ref{kr:count}, adjusting $\epsilon$ by
+dimensional constants and using compact trial density. With
+$0<a\le1$ we get the following estimates, the second for $d\ge3$ only,
+\begin{align*}
+ \pi N_F^{<}(1)&\le H\sum_i R_{1/2}(S_i,1)
+          +\epsilon X+C_\epsilon(W_0+Y)+C_\epsilon p_S/H,\\
+ \pi N_{S_i}^{<}(a^2)&\le H\sum_j R_{1/2}(S_{ij},a^2)
+      +a\epsilon X_{S_i}+a C_\epsilon(W_{S_i}+v_{S_i})
+                                     +C_\epsilon p_{S_i}/H .
+\end{align*}
+For $d\ge3$ integrate the second inequality against
+$dE/(2\sqrt{1-E})$ on $(0,1)$ with $E=a^2$. Only counts,
+Riesz means and explicit errors remain, so no measurable
+choice of comparison operators is needed. For a mode of
+energy $\lambda<1$ we have
+\[
+       \int_\lambda^1 \frac{\sqrt{E-\lambda}}{2\sqrt{1-E}}\,dE
+                          =\frac{\pi}{4}(1-\lambda).
+\]
+Substitution gives, with enlarged constants,
+\[
+    \pi N_F^{<}(1)\le \frac{H^2}{4}\sum_{i,j} R_1(S_{ij},1)
+             +2\epsilon X+C_\epsilon(Y+W_0)+C_\epsilon p_S/H .
+\]
+Use \eqref{rs:trace} and $L_{1,d-2}/4=\pi L_{0,d}$.
+For $d=2$ instead use the last assertion of Lemma~\ref{rs:gap}
+in the first inequality and $L_{1/2,1}=\pi L_{0,2}$.
+In either case first fix $\epsilon$ sufficiently small and then
+$H$ sufficiently large to absorb the term $C_\epsilon X/H$.
+Also take $H$ large enough to fit in each cube a closed ball
+of the fixed radius in \eqref{fr:osc} for intervals of length
+at most one. Thus \eqref{rs:grid} yields
+\begin{equation}\label{rs:long}
+        \mathcal E:=L_{0,d}|F|-N_F^{<}(1)\ge c X-C Y-C P ,
+\end{equation}
+where constants now depend only on $d,R_0$.
+
+\smallskip
+\noindent\emph{Short intervals in the original direction.}
+In a ball strictly inside each grid cube activate the test
+of \eqref{fr:osc} on each short interval of its $A_j$. At
+each endpoint the ball misses the actual section. At an active
+height, if the ball is not full the entire cube lies within
+$2\sqrt d H$ of the sectional boundary, since the cube meets
+the section. The total duration of such failures is $O(P)$
+by inner and outer coarea on the almost everywhere convex
+sections, with $H$ fixed. The same estimates give $Z_F(1)\le CP$.
+The proof of \eqref{fr:fullballs} uses only disjoint supports
+and vanishing of each coefficient at its own endpoints. Use
+finite subfamilies and then exhaust the intervals as there.
+The total duration of all activations is $Y/H^{d-1}$. Thus
+$\mathcal E\ge c'Y-C'P$. Taking a positive weighted average
+with \eqref{rs:long} gives
+\[
+                         \mathcal E\ge c''(X+Y)-C''P .
+\]
+
+The union of long boxes differs from $F$ in volume of symmetric
+difference at most $CP+Y$ by \eqref{rs:grid}. Its symmetric
+difference under any translation in $x$ of length at most one
+has volume at most $2X$. Consequently
+\[
+                   P k V_U(1/(kL))=V_F(1)\le C(P+X+Y).
+\]
+Thus \eqref{rs:mainineq} follows for the strict count whenever
+$kV_U(1/(kL))$ exceeds a fixed constant. For bounded values use
+the bounded-$q$ part of the proof of Theorem~\ref{fr:volume},
+which uses no relation between $P_U$ and $V_U$. Both arguments
+are uniform for $L\ge1$ and sufficiently large $k$ on this fixed
+stack. Continuity of $V_U$ gives the closed count by taking
+higher frequencies decreasing to $k$. The conclusion for all
+frequencies in dimension three follows from
+Proposition~\ref{fr:limit}.
+\end{proof}
+
+\section{Uniform high frequencies for stacks in a fixed box}\label{st:section}
+
+\begin{theorem}\label{st:main}
+In Theorem~\ref{rs:main}, given $d\ge2$ and $R_0,v_0>0$, the
+constants $c,K$ in \eqref{rs:mainineq} may be chosen to depend
+only on $d,R_0,v_0$ for all the stated stacks with $|U|\ge v_0$.
+\end{theorem}
+
+In dimension three our sufficient stretch for \emph{all} positive
+frequencies depends on $U$ through Proposition~\ref{fr:limit}.
+In dimension two no stretch is necessary by \cite[Theorem~1.1]{BS}. For uniformity at high frequencies we
+need to control the error for the empty list even when many
+sections are long and thin. The local models then include strips
+of arbitrary width.
+
+\subsection{An interval in the weighted variables}
+
+Use $W(r)=f(r)+(r-1)_+$, $g=W(|D|^2)^{1/2}J^*u$ for
+$u\in H^1_0(S)$, $\alpha=f^{1/2}$ and $\Pi=\mathbf1_{\{r>1\}}$ as in
+Section~\ref{se:ingredients}. In addition set
+$\beta(r)=(1-r)_+^{3/4}-(r-1)_+^{1/2}$, so that
+$\beta(D)g=(1+\Delta)J^*u$, distributionally, with symbol $\beta(|\xi|^2)$.
+On a normal line write $t$ for position, $q$ for frequency and
+$\zeta\in\mathbb R^{m-1}$ for the fixed tangential frequency. Subscripts $\zeta$
+denote restriction of multiplier symbols to this line.
+
+We claim that for $0\le b<\infty$ and $g\in L^2(\mathbb R)$,
+\begin{equation}\label{st:interval}
+ \operatorname{supp}\beta_\zeta(D)g\subset[0,b]
+ \quad\Longrightarrow\quad
+ \|\mathbf1_{\mathbb R\setminus(0,b)}\alpha_\zeta(D)g\|^2
+                                     \le\|\Pi_\zeta(D)g\|^2 .
+\end{equation}
+For $|\zeta|\ge1$ this is immediate. Otherwise put
+$p=\sqrt{1-|\zeta|^2}>0$. The compactly supported $H^{-1}$ distribution
+$h=\beta_\zeta(D)g$ has smooth Fourier transform. Both
+$\widehat h(p)$ and $\widehat h(-p)$ vanish, since
+$\widehat h/\beta_\zeta$ is square integrable and
+$|\beta_\zeta|^{-2}$ is nonintegrable at either root. Define
+\[
+                    \widehat v(q)=\widehat h(q)/(p^2-q^2).
+\]
+Then $v\in H^1(\mathbb R)$ by removal of the two singularities and
+$h\in H^{-1}$. Since $(p^2+\partial_t^2)v=h$, the $L^2$ solution
+vanishes on both exterior half-lines by the homogeneous equation.
+Thus $v\in H^1_0(0,b)$ for $b>0$, and $v=0$ for $b=0$. We have
+$\widehat g(q)=W(|\zeta|^2+q^2)^{1/2}\widehat v(q)$ almost everywhere.
+Now \eqref{st:interval} follows from the exterior form of the ball
+inequality on the interval at cutoff $p$ \cite[Theorem~1.3]{BS}.
+For $b=\infty$ use \cite[Lemma~9.2]{Phase} on the half-line.
+
+\subsection{A comparison uniform in the width}
+
+Use the smoothed multipliers $B_jg=\varphi_j*\beta(D)g$ of
+\cite[Lemma~9.3]{Phase}, where $\varphi_j$ are smooth radial
+probability kernels supported in balls of radius $1/j$. Given
+$\theta>0$ there are $J_0\in\mathbb N$, $C<\infty$,
+$0<\rho<1/J_0$ and a continuous compactly supported radial symbol
+$0\le n\le\Pi$ such that for all $0\le b\le\infty$ and all
+$g\in L^2(\mathbb R^m)$,
+\begin{align}
+ \|\mathbf1_{\{t<\rho\ \mathrm{or}\ t>b-\rho\}}\alpha(D)g\|^2
+ &\le\|n(D)g\|^2+\theta\|g\|^2 \notag\\
+ &\quad+C\sum_{j=1}^{J_0}
+ \|\mathbf1_{\{t<-2/j\ \mathrm{or}\ t>b+2/j\}} B_jg\|^2 .
+                                                        \label{st:penalty}
+\end{align}
+For infinite width omit the tests at the right end. The estimate
+holds in every rigid coordinate system.
+
+Prove this on normal lines uniformly in $\zeta$. If it fails take
+$J_0=C=i$, $\rho_i=1/(2i)$ and continuous compactly supported
+radial $0\le n_i\uparrow\Pi$ as in \cite[Lemma~9.3]{Phase}.
+Take violating unit vectors $g_i$ with widths $b_i$ and
+$|\zeta_i|<1$. Pass to limits of $\zeta_i,b_i$ and a weak limit
+$g^-$ of $g_i$. The case $|\zeta|=1$ is impossible since then
+$\|\alpha_{\zeta_i}\|_\infty\to0$, contradicting the fixed
+positive tolerance. The left penalty norms tend to zero for every
+fixed $j$. Thus by \cite[(9.4)--(9.5) and their proof]{Phase},
+$\beta_\zeta(D)g^-$ is supported in $[0,\infty)$ and the left
+leakage converges strongly to that of $g^-$ on $t<0$, also with
+the moving cutoff $\rho_i$. In fact the difference from using zero
+as cutoff tends to zero by the uniform bound on bandlimited outputs.
+
+If infinitely many widths are infinite, pass to them. The liminf of
+the squared $n_i$ norm is at least $\|\Pi_\zeta(D)g^-\|^2$, by
+testing first with any fixed $n_j$ for $i\ge j$ and then increasing
+$j$. This contradicts the half-line bound since the term $\theta$
+persists. Otherwise put $U_i g(t)=g(b_i-t)$ and pass to a weak limit
+$g^+$ of $U_i g_i$. By evenness the same support and strong leakage
+conclusions hold in these coordinates at the right end.
+
+If $b_i\to b<\infty$, then $g^+(t)=g^-(b-t)$ by strong continuity
+of translations on fixed tests. Thus $\beta_\zeta(D)g^-$ is supported
+in $[0,b]$. The sum of the limiting squared leakage norms bounds
+the limsup on the left of \eqref{st:penalty} and equals the left
+norm squared of \eqref{st:interval}, even for $b=0$. This again
+contradicts the estimate on the limit.
+
+Finally if $b_i$ tends to infinity through finite values, we have
+\[
+ \liminf_i\|(n_i)_{\zeta_i}(D)g_i\|^2
+       \ge\|\Pi_\zeta(D)g^-\|^2+\|\Pi_\zeta(D)g^+\|^2 .
+\]
+Indeed for fixed $j$ the vectors $a_i=(n_j)_{\zeta_i}(D)g_i$
+and $U_i a_i$ have weak limits $a^-,a^+$ given by applying
+$(n_j)_\zeta(D)$ to the respective limits. Expand
+$\|a_i-a^--U_i a^+\|^2\ge0$ and use $U_i a^+\rightharpoonup0$,
+then use monotonicity and let $j$ increase. Applying the half-line
+bound to both limits gives the contradiction. Integration in
+tangential frequency proves \eqref{st:penalty}.
+
+\subsection{The index on arbitrary convex sections}
+
+\begin{lemma}\label{st:index}
+For each $s>0$ and every bounded nonempty open convex section
+$S\subset\mathbb R^m$ with $m\ge2$,
+\[
+ d_T(s)\le C_{m,s}(1+\operatorname{diam} S)^{m-2}.
+\]
+For $m=1$ the index is zero. In every dimension, for this class
+of sections and each fixed $R_0>0$,
+\begin{equation}\label{st:integral}
+   \sup_{S\subset B_{kR_0}^m}\int_0^\infty d_T(s)\,ds=o(k^{m-1})
+                           \qquad(k\to\infty).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The interval case follows from \cite[Theorem~1.3]{BS}.
+Let $m\ge2$ and put $D_S=1+\operatorname{diam} S$.
+Fix $H>10$ and $0<\rho<1$. Except for a region of volume at most
+$C_{m,H,\rho}D_S^{m-2}$, every point $p$ within $H$ of $\partial S$
+admits a strip of width $0\le b\le\infty$ in suitable orthonormal
+coordinates with
+\begin{equation}\label{st:trap}
+ \{\rho/2<t<b-\rho/2\}\subset S,\qquad
+ \{t<-\rho/2\ \mathrm{or}\ t>b+\rho/2\}
+                   \subset\mathbb R^m\setminus\overline S
+\end{equation}
+locally in $B_{2H}(p)$.
+
+To prove this take $0<\eta<\rho/(100H)$. Call $p$ exceptional
+if among the supporting unit outward normals at boundary points
+within $6H$ of $p$ there are two spanning a parallelogram of area
+at least $\eta$. Cover these ordered pairs by finitely many pairs
+of caps of radius $\eta/100$ with central directions $v_1,v_2$
+spanning area at least $\eta/2$. Fix one pair and let $E$ be the
+plane spanned by its central directions. Partition $E^\perp$ into
+unit cubes, using a single point when $m=2$. At most
+$C_{m,H}D_S^{m-2}$ cubes meet the projection of the $H$-tube.
+
+For two points $p,p'$ using this pair and projecting to the same
+cube, denote the respective contact points by $y_j,y'_j$.
+The two support inequalities for each $j$ give
+$|v_j\cdot(y_j-y'_j)|\le(\eta/100)|y_j-y'_j|$. Thus
+\[
+    |v_j\cdot(p-p')|\le 12H+(\eta/100)(|p-p'|+12H),\qquad j=1,2 .
+\]
+The length of the projection of $p-p'$ onto $E$ is at most
+$4/\eta$ times the maximum of these two bounds by inversion
+in the plane. Its complementary projection has length at most
+$\sqrt m$. Absorbing the term proportional to $|p-p'|$ bounds
+the diameter within each class by $C_m H/\eta$. Enclosing these
+classes in balls and summing proves the exceptional volume bound.
+
+Elsewhere take an outward normal $v$ at a nearest contact. Each
+normal within the specified range is within $2\eta$ of $v$ or $-v$.
+In the coordinate $v\cdot y$ take the infimum $b'$ of the contact
+coordinates for the first group and the supremum $a'$ for the
+second, using $-\infty$ if the second is empty. Replacing each
+normal by its chosen sign of $v$ in its support inequality costs
+at most $16H\eta$ on $B_{2H}(p)$. Any point of that ball satisfying
+the two resulting bounds with margin greater than $16H\eta$ is
+inside $S$. Otherwise a nearest boundary point, within $5H$ of $p$,
+would give a separating support hyperplane. Violation by more than
+$16H\eta$ puts the point outside the closure. The nearest contact
+itself is in the closure, so $a'-b'\le32H\eta$. If reversed,
+collapse the endpoints to their midpoint. Translation and possibly
+reflection give \eqref{st:trap}.
+
+Now choose $6\theta<s$ and use \eqref{st:penalty} in the localization
+of Section~\ref{se:ingredients}. First fix the multipliers, then
+the partition size so that the commutation errors in the squared
+norm sums cost at most $\theta\|g\|^2$, then $H$ sufficiently
+large. Each near-boundary support lies within the $H$-tube, and
+its unit neighborhood fits in $B_{2H}(p)$ about any of its points.
+If one point is outside the exceptional region use \eqref{st:trap}.
+The exterior is covered by the left side of \eqref{st:penalty} on
+the support, and both penalties vanish after commutation, since
+$1/j>\rho$ and $\beta(D)g$ is supported in $\overline S$. Far
+exterior supports use a half-space and far interior supports have
+no leakage. The remaining supports are contained in the exceptional
+region. The Hilbert--Schmidt estimate of Section~\ref{se:ingredients}
+makes their leakage at most $\theta\|g\|^2$ in squared norm after
+at most $C_{m,s}D_S^{m-2}$ linear conditions. Thus
+\[
+            \|\mathbf1_{S^c}\alpha(D)g\|^2
+                          \le\|\Pi(D)g\|^2+3\theta\|g\|^2 .
+\]
+On positive directions for $d_T(s)$ we have $\|g\|^2\le2T[u]$,
+so \eqref{ph:form} proves the index bound.
+
+For $S\subset B_{kR_0}^m$, $k\ge1$, its unit boundary tube has
+volume at most $C_{m,R_0}k^{m-1}$ by coarea and surface
+monotonicity for the inner and outer parallel bodies. Therefore
+\eqref{ph:leak} and monotonicity provide an integrable majorant
+for $d_T(s)/k^{m-1}$ on $(0,1)$, and $d_T(s)=0$ for $s\ge1$.
+The index bound gives convergence to zero at every fixed $s>0$.
+Dominated convergence along any sequence proves \eqref{st:integral}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{st:main}]
+The estimates for large motion in the proof of
+Theorem~\ref{rs:main} have constants depending only on $d,R_0$
+once the grid size is fixed. They give the stated uniformity
+when $q=kV_U(1/(kL))$ exceeds a fixed threshold $Q$.
+For $q\le Q$ use the last part of the proof of
+Theorem~\ref{fr:volume} with the following modifications.
+
+There are $r_0,\sigma>0$ depending only on $d,R_0,v_0$ such that
+the set of heights with convex section of inradius at least $r_0$
+has measure at least $\sigma$. Indeed by coarea and surface
+monotonicity,
+\[
+ |S_x|\le C_m R_0^{m-1}r(S_x),\qquad |S_x|\le |B_{R_0}^m|,
+\]
+with $C_1=2$ on the line. Use full cells of length $l/(kL)$
+on $(0,1)$ in which these heights occupy at least the fraction
+$\sigma/2$. Their total length is at least $\sigma/4$ for large
+$k$ by averaging. Choose $x_I$ among these heights on each such
+cell by averaging the symmetric difference there. Restriction
+to these heights increases the integrated upper bound by a factor of at most
+$2/\sigma$. Use the empty list on the other cells.
+
+On a selected cell choose the same maximal $3w$-separated list on
+the boundary of the inner parallel body of $kS_{x_I}$ at depth
+$w/2$. Uniformly for large $k$ at fixed $w\ge12$, its size satisfies
+\[
+                 c(k/w)^{m-1}\le M\le C(k/w)^{m-1}
+\]
+with constants independent of $w$. For the lower bound the body
+contains a ball of radius $k r_0/2$, and the surface in each
+covering ball of radius $3w$ is at most $C_m w^{m-1}$ by convexity.
+For the upper bound the disjoint $w$-balls lie in a boundary tube
+of volume at most $C_{m,R_0}w k^{m-1}$ by coarea as above.
+For $m=1$ take both endpoints.
+
+Whenever $r(S_x)\ge r_0/2$ use the refined list estimate in the
+proof of Theorem~\ref{fr:volume}, with its uniform error. If
+$r(S_x)<r_0/2$, count every center as bad and compare the list to
+the empty one. This costs at most $37\epsilon$ per center in the
+refined estimate, with error at most three times the empty-list
+integral, uniformly $o(k^{m-1})$ by Lemma~\ref{st:index}.
+In this case $|S_x\triangle S_{x_I}|$ is bounded below by
+$c_m r_0^m$. Indeed the smaller section misses a point in the
+concentric ball of radius $r_0/2$ of an inball of $S_{x_I}$, so
+by separation it misses a fixed cap of that inball. The claim
+is immediate for an empty section. Thus the same measurable bound
+$C(k/w)^m|S_x\triangle S_{x_I}|$ for the bad count still applies
+when $k\ge w$, with a changed constant independent of $w$.
+
+It follows that the total bad fraction is at most $C Q/w$.
+Choose $w$ large, then $\epsilon$ fixed, and sum as in
+Theorem~\ref{fr:volume}. The integrated error is $o(Lk^m)$
+uniformly, while the saving is at least a fixed positive
+multiple of $Lk^m$. This gives \eqref{rs:mainineq} for bounded
+$q$ with the claimed uniform constants, passing to closed counts
+by continuity of the translation modulus.
+\end{proof}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\small
+\begin{thebibliography}{99}
+\bibitem{Polya} G. P\'olya, \emph{Mathematics and plausible reasoning, Vol. II: Patterns of plausible inference}, Princeton University Press, Princeton, 1954.
+\bibitem{FLPS} N. Filonov, M. Levitin, I. Polterovich and D. A. Sher, \emph{P\'olya's conjecture for Euclidean balls}, Invent. Math. \textbf{234} (2023), 129--169.
+\bibitem{BS} D. Goel, \emph{P\'olya's (1954) Drum Conjecture Holds for Every Solid Stacked from Round Disks, Including Every 3D Ellipsoid}, \href{https://doi.org/10.5281/zenodo.25649531}{Zenodo, version 1} (2026).
+\bibitem{Phase} D. Goel, \emph{Each Lipschitz Drum Obeys P\'olya's (1954) Conjecture at High Enough Frequencies, and One Index Threshold Serves All Convex 3D Bodies}, Zenodo, version 1 (2026), \href{https://doi.org/10.5281/zenodo.25655099}{doi:10.5281/zenodo.25655099}.
+\bibitem{Blanchi} L. Blanchi, \emph{Lower bounds for Dirichlet eigenvalues by transverse Fourier multipliers}, \href{https://hexagonmath.org/2612.03994v2}{Hexagon 2612.03994v2} (2026).
+\bibitem{BlanchiPlanar} L. Blanchi, \emph{A sharp P\'olya inequality for stretched planar domains}, \href{https://hexagonmath.org/2612.04863v1}{Hexagon 2612.04863v1} (2026).
+\bibitem{Liu} M. Liu, \emph{A diameter remainder in P\'olya's inequality for convex planar domains}, \href{https://hexagonmath.org/2612.06638v1}{Hexagon 2612.06638v1} (2026).
+\bibitem{GMWZ} J. Guo, C. Miao, W. Wang and G. Zhan, \emph{Improvement of P\'olya's conjecture for balls and cylinders}, \href{https://arxiv.org/abs/2511.17050v2}{arXiv:2511.17050v2} (2025).
+\bibitem{Berezin} F. A. Berezin, \emph{Covariant and contravariant symbols of operators}, Izv. Akad. Nauk SSSR Ser. Mat. \textbf{36} (1972), 1134--1167.
+\bibitem{Caniato} R. Caniato, \emph{De Giorgi's structure theorem}, ETH Z\"urich lecture notes, 12 March 2020, \href{https://metaphor.ethz.ch/x/2020/fs/401-4530-20L/riccardo.pdf}{Section~3}.
+\bibitem{FL} R. L. Frank and S. Larson, \emph{Semiclassical inequalities for Dirichlet and Neumann Laplacians on convex domains}, \href{https://doi.org/10.1002/cpa.70019}{Comm. Pure Appl. Math. \textbf{79} (2026), 762--822}. Numbering follows \href{https://arxiv.org/abs/2410.04769v2}{arXiv:2410.04769v2}.
+\bibitem{Stretch} D. Goel, \emph{Every Smooth Convex 3D Body Obeys P\'olya's (1954) Drum Conjecture Once Stretched Far Enough}, \href{https://doi.org/10.5281/zenodo.25652340}{Zenodo, version 1} (2026).
+\bibitem{Endo} Y. Endo, \emph{Counterexamples to the modified Weyl--Berry conjecture on simply connected fractal drums}, \href{https://arxiv.org/abs/2612.17027v2}{arXiv:2612.17027v2} (2026).
+\bibitem{Lapidus} M. L. Lapidus, \emph{Fractal drum, inverse spectral problems for elliptic operators and a partial resolution of the Weyl--Berry conjecture}, Trans. Amer. Math. Soc. \textbf{325} (1991), 465--529.
+\bibitem{TW} Q. Tang and Z. Wang, \emph{Strict Dirichlet P\'olya inequality for simply connected planar domains}, \href{https://arxiv.org/abs/2610.13139v1}{arXiv:2610.13139v1} (2026).
+\end{thebibliography}
+\end{document}
