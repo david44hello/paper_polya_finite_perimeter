@@ -1,3 +1,5 @@
+Folded into Every Drum of Finite Perimeter Obeys Pólya's (1954) Conjecture at High Enough Pitch, and Planar Ones at Every Pitch Once Stretched Enough, https://doi.org/10.5281/zenodo.25655098
+
 # Finite Perimeter Suffices for Pólya's (1954) Drum Conjecture at High Enough Frequencies, and Stacks of Convex Slices Need Not Even That
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
